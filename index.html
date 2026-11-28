@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تقرير توصيل عمان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+/* Layout: صفحة واحدة تُقرأ من فوق لتحت: ترويسة، شريط نظرة عامة، بطاقة لكل شهر بدائرة نسبة، ثم المنحنى والجدول والملاحظات. ألوان فاتحة: أزرق + عنبري + سماوي. */
+:root{
+  --display:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --body:'IBM Plex Sans Arabic','Readex Pro',system-ui,sans-serif;
+  --bg:#f6f9fc; --surface:#ffffff; --ink:#12263a; --muted:#5a6f84; --line:#dce6f0; --soft:#f0f6fb;
+  --head:#e4f1fb; --head-line:#c2d9ec; --head-ink:#0f2a44; --head-muted:#4d6a85;
+  --bad:#c93a57; --focus:#2f6fb5;
+  --c-del:#2f6fb5;   --t-del:#ffffff;
+  --c-follow:#f3bb4a;--t-follow:#3a2800;
+  --c-new:#8fd3ea;   --t-new:#06303f;
+  --c-cancel:#d8506b;--t-cancel:#ffffff;
+  --c-ret:#a9b6c7;   --t-ret:#14222f;
+  --c-unc:#cfd8e3;   --t-unc:#1a2a3a;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.75 var(--body);font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.app{max-width:1100px;margin:0 auto;padding-block:18px 40px;display:flex;flex-direction:column;gap:30px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h2{margin:0 0 4px;font:600 19px/1.4 var(--display)}
+.sub{margin:0 0 14px;color:var(--muted);font-size:13.5px}
+
+/* ---------- ترويسة ---------- */
+.head{background:var(--head);border:1px solid var(--head-line);border-radius:22px;padding:22px 26px;
+  display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;color:var(--head-ink)}
+.brand{display:flex;align-items:center;gap:22px;min-width:0}
+.logo{height:78px;width:auto;flex:none;display:block}
+@media (max-width:520px){.brand{gap:14px}.logo{height:56px}}
+.head .eyebrow{margin:0;font-size:12.5px;color:var(--head-muted)}
+h1{margin:2px 0 0;font:700 30px/1.3 var(--display);text-wrap:balance}
+.head .period{margin:2px 0 0;font-size:14px;color:var(--head-muted)}
+.by{text-align:start;font-size:12.5px;color:var(--head-muted);line-height:1.6}
+.by b{display:block;font:600 18px/1.5 var(--display);color:var(--head-ink)}
+
+/* ---------- نظرة عامة ---------- */
+.over{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 26px;box-shadow:0 6px 20px rgba(47,111,181,.07);
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 40px;align-items:center}
+.big{font:700 64px/1 var(--display);letter-spacing:-.02em;color:var(--c-del)}
+.bigcap{margin-top:8px;color:var(--muted);font-size:13.5px}
+.oright{display:flex;flex-direction:column;gap:16px;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font:700 24px/1.2 var(--display)}
+.stat span{font-size:12.5px;color:var(--muted)}
+.toggle{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);padding:4px;border-radius:12px;align-self:flex-start}
+.toggle button{border:0;background:transparent;color:var(--muted);padding:8px 16px;border-radius:9px;font-size:13.5px;font-weight:500}
+.toggle button[aria-pressed="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(15,42,68,.18)}
+@media (max-width:760px){
+  .over{grid-template-columns:minmax(0,1fr);padding:18px}
+  .big{font-size:54px}
+}
+
+/* ---------- بطاقات الشهور ---------- */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.legend i,.mlist i{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+.legend i{margin-inline-end:6px;vertical-align:-1px}
+.s-del{background:var(--c-del);color:var(--t-del)} .s-follow{background:var(--c-follow);color:var(--t-follow)}
+.s-new{background:var(--c-new);color:var(--t-new)} .s-cancel{background:var(--c-cancel);color:var(--t-cancel)}
+.s-ret{background:var(--c-ret);color:var(--t-ret)} .s-unc{background:var(--c-unc);color:var(--t-unc)}
+:root{--c-other:#a78bd9;--t-other:#1d0f3a;--c-dup:#eaa97d;--t-dup:#3a1a05}
+.s-other{background:var(--c-other);color:var(--t-other)} .s-dup{background:var(--c-dup);color:var(--t-dup)}
+.tbar{display:flex;height:46px;border-radius:12px;overflow:hidden;direction:ltr;background:var(--line);box-shadow:0 1px 2px rgba(18,38,58,.06)}
+.tbar .seg{display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--display);min-width:0;overflow:hidden}
+.tleg{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tleg li{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+.tleg i{width:12px;height:12px;border-radius:4px;flex:none}
+.tleg .tn{font-size:13.5px;line-height:1.35}
+.tleg .tv{margin-inline-start:auto;text-align:end;font:700 17px/1.1 var(--display)}
+.tleg .tv small{display:block;font:400 12px/1.3 var(--body);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+@media (max-width:520px){.cards{gap:8px}.mc{padding:12px 10px}.ring{width:92px}.ring span{font-size:18px}.mlist{font-size:12px}}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.mh{display:flex;align-items:center;gap:8px;align-self:stretch;justify-content:space-between}
+.mh b{font:600 17px/1.3 var(--display)}
+.tag{font-size:11.5px;background:var(--soft);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:0 9px}
+.ring{--p:0;width:108px;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;
+  background:conic-gradient(var(--c-del) calc(var(--p)*1%),var(--line) 0)}
+.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--surface)}
+.ring span{position:relative;font:700 21px/1 var(--display)}
+.ring.low span{color:var(--bad)}
+.mcnt{margin:0;font-size:13px;color:var(--muted)}
+.mstack{display:flex;height:10px;border-radius:99px;overflow:hidden;align-self:stretch;direction:ltr;background:var(--line)}
+.mstack i{display:block;min-width:0}
+.mlist{list-style:none;margin:2px 0 0;padding:0;align-self:stretch;display:flex;flex-direction:column;gap:4px;font-size:13px}
+.mlist li{display:flex;align-items:center;gap:8px}
+.mlist b{margin-inline-start:auto}
+
+/* ---------- منحنى وجدول ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 12px 10px}
+svg.trend{display:block;width:100%;height:auto;direction:ltr}
+svg .gl{stroke:var(--line);stroke-width:1}
+svg .tx{fill:var(--muted);font:11px var(--body)}
+svg .mo{fill:var(--ink);font:600 12.5px var(--body)}
+svg .vl{fill:var(--ink);font:700 12.5px var(--body);paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round}
+svg .gh{fill:var(--muted);font:600 11.5px var(--body);paint-order:stroke;stroke:var(--surface);stroke-width:4px}
+.cap{margin:8px 4px 2px;font-size:12.5px;color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--soft);font-weight:600;font-size:13px;color:var(--muted)}
+th:first-child,td:first-child{text-align:start;font-weight:600}
+tr:last-child td{border-bottom:0}
+tr.tot td{background:var(--soft);font-weight:700}
+td.rt{font-weight:700;color:var(--c-del)} td.rt.low{color:var(--bad)}
+
+/* ---------- ملاحظات ---------- */
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 36px}
+@media (max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.find{margin:0;padding:0;list-style:none}
+.find li{padding:11px 0;border-bottom:1px solid var(--line)}
+.find li:first-child{border-top:1px solid var(--line)}
+.notes{margin:0;padding-inline-start:20px;color:var(--muted);font-size:13.5px}
+.notes li{margin-bottom:8px}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+:root{--c-sales:#1f9d8f}
+.sbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;padding:6px 6px 0}
+.sb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.sv{font:700 17px/1 var(--display)}
+.sbar{width:min(64px,72%);border-radius:10px 10px 4px 4px;background:var(--c-sales)}
+.sbar.part{background:repeating-linear-gradient(135deg,var(--c-sales) 0 6px,#8fd9cf 6px 12px)}
+.sm{font:600 12.5px/1.35 var(--body);text-align:center}
+.sm small{display:block;font-weight:400;color:var(--muted);font-size:11.5px}
+.up{color:var(--c-del)} .dn{color:var(--bad)}
+#stbl{min-width:520px}
+.notice{display:flex;gap:14px;align-items:flex-start;background:#fff4dc;border:2px solid #e89a1a;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(232,154,26,.18)}
+.notice svg{flex:none;width:34px;height:34px;margin-top:2px}
+.notice b{display:block;font:700 17px/1.5 var(--display);color:#6b3a00}
+.notice p{margin:4px 0 0;color:#4a3000;font-size:14.5px;line-height:1.8}
+.stat b.sm{font-size:16px;line-height:1.5}
+.agg{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.aggrow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.aggrow .al{font-weight:600;line-height:1.4}
+.aggrow .al small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.astack{display:flex;height:46px;border-radius:12px;overflow:hidden;direction:ltr;background:var(--line)}
+.astack span{display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--display);min-width:0;overflow:hidden}
+#cxLeg{min-width:560px}
+#cxLeg td:first-child{text-align:start}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-inline-end:8px;vertical-align:-1px}
+.vwrap{overflow-x:auto;padding:18px 14px 12px}
+.vbars{display:grid;grid-template-columns:repeat(15,minmax(74px,1fr));gap:10px;align-items:end;min-width:1160px}
+.vb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.vb .pc{font:700 16px/1 var(--display)}
+.vb .bar{width:min(58px,78%);border-radius:10px 10px 4px 4px}
+.vb .ct{font-size:12px;color:var(--muted);line-height:1}
+.vb .nm{font:600 12.5px/1.4 var(--body);text-align:center;min-height:3.9em;padding-top:4px}
+@media (max-width:520px){.aggrow{grid-template-columns:minmax(0,1fr);gap:6px}}
+:root{--c-ready:#17857a;--t-ready:#ffffff}
+.s-ready{background:var(--c-ready);color:var(--t-ready)}
+.rkbox{--bar:var(--c-cancel);background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+.rkbox.ret{--bar:var(--c-follow)}
+.rk{display:grid;grid-template-columns:minmax(110px,210px) minmax(0,1fr) 92px;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rk:last-child{border-bottom:0}
+.rn{font-size:14px;line-height:1.45}
+.rb{height:16px;border-radius:99px;background:var(--soft);overflow:hidden}
+.rb i{display:block;height:100%;border-radius:99px;background:var(--bar)}
+.rv{text-align:end;font:700 16px/1.1 var(--display)}
+.rv small{display:block;font:400 12px/1.4 var(--body);color:var(--muted)}
+.hm{min-width:980px}
+.hm th small{display:block;font-weight:400;font-size:11.5px}
+.hm td small{display:block;font-size:11.5px;color:var(--muted);line-height:1.3}
+.hm td.z{color:var(--muted)}
+.hm td{padding-block:8px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.filters label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.filters select{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 10px;max-width:100%}
+.filters .cnt{margin-inline-start:auto;font-weight:600;font-size:13.5px}
+.cases{max-height:440px;overflow:auto}
+.cases table{min-width:480px}
+.cases th{position:sticky;top:0;z-index:1}
+.chip{display:inline-block;border-radius:99px;padding:0 10px;font-size:12.5px;font-weight:600}
+[hidden]{display:none!important}
+.view{display:flex;flex-direction:column;gap:30px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;align-self:flex-start}
+.tabs button{border:0;background:transparent;padding:8px 20px;border-radius:10px;color:var(--muted);font-weight:500;font-size:14.5px}
+.tabs button[aria-current="page"]{background:var(--c-del);color:var(--t-del);font-weight:600}
+@media (max-width:520px){.head{padding:18px}h1{font-size:25px}.stat b{font-size:20px}}
+
+.act{background:linear-gradient(135deg,#0f2a44 0%,#1b4f8a 100%);color:#fff;border-radius:24px;padding:26px 26px 22px;box-shadow:0 10px 30px rgba(15,42,68,.25)}
+.act-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:20px;padding-bottom:18px;border-bottom:2px solid rgba(243,187,74,.55)}
+.act-head h2{margin:0;font:700 26px/1.4 var(--display);color:#fff}
+.act-head p{margin:4px 0 0;font-size:14px;color:#cfe3f5;max-width:640px}
+.act-badge{background:var(--c-follow);color:var(--t-follow);font:700 14px/1 var(--display);padding:10px 16px;border-radius:99px;white-space:nowrap}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.ac{background:#fff;color:var(--ink);border-radius:18px;padding:18px 18px 16px;border-inline-start:7px solid var(--c-follow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.ac.hi{border-inline-start-color:var(--c-cancel)}
+.ac-top{display:flex;align-items:center;gap:12px}
+.ac-n{flex:none;width:40px;height:40px;border-radius:12px;background:var(--head-ink);color:#fff;display:grid;place-items:center;font:700 20px/1 var(--display)}
+.ac-t{font:700 16.5px/1.4 var(--display);flex:1;min-width:0}
+.ac-pr{flex:none;font:700 12px/1 var(--display);padding:6px 10px;border-radius:99px;background:#fdebd0;color:#7a4300}
+.ac.hi .ac-pr{background:#fbdde3;color:#8a1d36}
+.ac-why{margin:0;font-size:13.5px;color:var(--muted);background:var(--soft);border-radius:10px;padding:8px 12px}
+.ac ol{margin:0;padding-inline-start:20px;font-size:14px;line-height:1.75}
+.ac ol li{margin-bottom:3px}
+.ac-goal{margin-top:auto;border-top:1px dashed var(--line);padding-top:10px;font-size:13.5px;font-weight:600;color:var(--head-ink)}
+.ac-goal span{color:var(--c-del)}
+.act-foot{margin:18px 0 0;font-size:13px;color:#cfe3f5}
+.act-foot b{color:var(--c-follow)}
+@media (max-width:520px){.act{padding:18px 14px}.act-head h2{font-size:21px}.acts{grid-template-columns:minmax(0,1fr)}}
+#rtLeg{min-width:480px} #rtLeg td:first-child{text-align:start} #rtMon{min-width:480px}
+#mnMon{min-width:560px} #mnProd{min-width:520px} #mnOpen{min-width:520px}
+.rkt{font:600 15px/1.4 var(--display);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.rkt:first-child{margin-top:0}
+.rn small{display:block;color:var(--muted);font-size:12px}
+.mnstack{width:min(60px,76%);display:flex;flex-direction:column-reverse;border-radius:10px 10px 4px 4px;overflow:hidden}
+</style>
+
+</head>
+<body>
+<div dir="rtl" lang="ar" class="app">
+  <header class="head">
+    <div class="brand"><img class="logo" alt="شعار رخاء الطبية" src="data:image/png;base64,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">
+    <div>
+      <p class="eyebrow">شركة رخاء الطبية · إقليم عمان</p>
+      <h1 id="ttl">تقرير توصيل الطلبات</h1>
+      <p class="period" id="per">من يناير حتى 28 نوفمبر 2026</p>
+    </div></div>
+    <p class="by">إعداد<b>محمد رمضان رضوان</b>رئيس فريق التشغيل</p>
+  </header>
+
+  <nav class="tabs" aria-label="التقارير">
+    <button type="button" data-v="orders" aria-current="page">تقرير الطلبات</button>
+    <button type="button" data-v="cx" aria-current="false">تقرير الإلغاء</button>
+    <button type="button" data-v="ret" aria-current="false">تقرير الاسترجاع</button>
+    <button type="button" data-v="mnt" aria-current="false">تقرير الشكاوى والصيانة</button>
+    <button type="button" data-v="shn" aria-current="false">تقرير توصيل مخزن شناص</button>
+  </nav>
+
+  <div class="view" id="view-orders">
+  <section class="over" aria-label="نظرة عامة">
+    <div>
+      <div class="big" id="bigRate">–</div>
+      <div class="bigcap" id="bigCap"></div>
+    </div>
+    <div class="oright">
+      <div class="toggle" role="group" aria-label="أساس حساب النسبة">
+        <button id="b-all" type="button" aria-pressed="true">كل الطلبات</button>
+        <button id="b-net" type="button" aria-pressed="false">بعد استبعاد الملغي</button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-total">
+    <h2 id="h-total">كل الفترة حسب الحالة</h2>
+    <p class="sub" id="totalSub"></p>
+    <div class="tbar" id="tbar" role="img" aria-label="توزيع كل الطلبات حسب الحالة"></div>
+    <ul class="tleg" id="tleg"></ul>
+  </section>
+
+  <section aria-labelledby="h-months">
+    <h2 id="h-months">الشهور واحدًا واحدًا</h2>
+    <p class="sub">الدائرة تعرض نسبة التوصيل، والشريط تحتها يوزع طلبات الشهر على الحالات.</p>
+    <ul class="legend" id="legend"></ul>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section aria-labelledby="h-trend">
+    <h2 id="h-trend">اتجاه نسبة التوصيل</h2>
+    <p class="sub" id="trendSub"></p>
+    <div class="card">
+      <svg class="trend" id="trend" viewBox="0 0 640 250" role="img" aria-label="رسم خطي لنسبة التوصيل الشهرية"></svg>
+      <p class="cap">الدائرة المفرغة في نوفمبر هي النسبة المتوقعة لو وُصِّلت الطلبات الجديدة والجاهزة. الخط المتقطع هو المتوسط العام للفترة.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-table">
+    <h2 id="h-table">الأرقام بالتفصيل</h2>
+    <p class="sub">عدد الطلبات حسب الحالة، مع النسبتين الإجمالية والصافية.</p>
+    <div class="tw"><table id="tbl"></table></div>
+  </section>
+
+  <div class="two">
+    <section aria-labelledby="h-find">
+      <h2 id="h-find" style="margin-bottom:12px">أبرز ما في الأرقام</h2>
+      <ul class="find" id="find"></ul>
+    </section>
+    <section aria-labelledby="h-notes">
+      <h2 id="h-notes" style="margin-bottom:12px">ملاحظات على البيانات</h2>
+      <ul class="notes" id="notes"></ul>
+    </section>
+  </div>
+
+  </div>
+
+  <div class="view" id="view-cx" hidden>
+    <section class="over" aria-label="نظرة عامة على الإلغاء">
+      <div>
+        <div class="big" id="cxBig" style="color:var(--c-cancel)">–</div>
+        <div class="bigcap" id="cxCap"></div>
+      </div>
+      <div class="oright"><div class="stats" id="cxStats"></div></div>
+    </section>
+
+    <section aria-labelledby="h-cxa">
+      <h2 id="h-cxa">الإلغاء في شريط واحد</h2>
+      <p class="sub">الشريط يمثل 100% من حالات الإلغاء، ومقسوم حسب السبب بلون خاص لكل سبب.</p>
+      <div class="agg" id="cxAgg"></div>
+      <div class="tw" style="margin-top:12px"><table id="cxLeg"></table></div>
+    </section>
+
+    <section aria-labelledby="h-cxc">
+      <h2 id="h-cxc">أسباب الإلغاء ونسبها</h2>
+      <p class="sub" id="cxcSub"></p>
+      <div class="card vwrap"><div class="vbars" id="cxVBars"></div></div>
+    </section>
+
+    <section aria-labelledby="h-cxcm">
+      <h2 id="h-cxcm">أسباب الإلغاء في كل شهر</h2>
+      <p class="sub">كل خلية تعرض عدد الحالات ونسبتها من إلغاءات الشهر نفسه. كلما كان اللون أغمق زادت النسبة.</p>
+      <div class="tw"><table class="hm" id="cxMatC"></table></div>
+    </section>
+
+    <section class="act" aria-labelledby="h-act">
+      <div class="act-head">
+        <div>
+          <h2 id="h-act">مقترحات تنفيذية لتحسين الأداء</h2>
+          <p>مبنية على أسباب الإلغاء في هذا التقرير، ومرتبة حسب حجم السبب. لكل مقترح خطوات واضحة وهدف قابل للقياس.</p>
+        </div>
+        <span class="act-badge" id="actBadge"></span>
+      </div>
+      <div class="acts" id="cxActs"></div>
+      <p class="act-foot" id="actFoot"></p>
+    </section>
+
+    <section aria-labelledby="h-cxd">
+      <h2 id="h-cxd">تفاصيل الحالات</h2>
+      <p class="sub">كل حالة برقم الطلب وسببها. استخدم الفلاتر لعرض شهر أو سبب بعينه.</p>
+      <div class="filters">
+        <label>الشهر <select id="fMonth"></select></label>
+        <label>السبب <select id="fReason"></select></label>
+        <span class="cnt" id="fCount"></span>
+      </div>
+      <div class="tw cases"><table id="cxRows"></table></div>
+    </section>
+
+    <div class="two">
+      <section aria-labelledby="h-cxf">
+        <h2 id="h-cxf" style="margin-bottom:12px">أبرز ما في الأرقام</h2>
+        <ul class="find" id="cxFind"></ul>
+      </section>
+      <section aria-labelledby="h-cxn">
+        <h2 id="h-cxn" style="margin-bottom:12px">ملاحظات على البيانات</h2>
+        <ul class="notes" id="cxNotes"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="view-ret" hidden>
+    <section class="over" aria-label="نظرة عامة على الاسترجاع">
+      <div>
+        <div class="big" id="rtBig" style="color:#b7791f">–</div>
+        <div class="bigcap" id="rtCap"></div>
+      </div>
+      <div class="oright"><div class="stats" id="rtStats"></div></div>
+    </section>
+
+    <section aria-labelledby="h-rta">
+      <h2 id="h-rta">الاسترجاع في شريط واحد</h2>
+      <p class="sub">الشريط يمثل 100% من حالات الاسترجاع، ومقسوم حسب السبب بلون خاص لكل سبب.</p>
+      <div class="agg" id="rtAgg"></div>
+      <div class="tw" style="margin-top:12px"><table id="rtLeg"></table></div>
+    </section>
+
+    <section aria-labelledby="h-rtc">
+      <h2 id="h-rtc">أسباب الاسترجاع ونسبها</h2>
+      <p class="sub" id="rtcSub"></p>
+      <div class="card vwrap"><div class="vbars" id="rtVBars" style="grid-template-columns:repeat(6,minmax(96px,1fr));min-width:620px"></div></div>
+    </section>
+
+    <section aria-labelledby="h-rtm">
+      <h2 id="h-rtm">الاسترجاع في كل شهر</h2>
+      <p class="sub">عدد حالات الاسترجاع ونسبتها من إجمالي طلبات الشهر في تقرير الطلبات.</p>
+      <div class="tw"><table id="rtMon"></table></div>
+    </section>
+
+    <section aria-labelledby="h-rtx">
+      <h2 id="h-rtx">أسباب الاسترجاع في كل شهر</h2>
+      <p class="sub">كل خلية تعرض عدد الحالات ونسبتها من استرجاعات الشهر نفسه. كلما كان اللون أغمق زادت النسبة.</p>
+      <div class="tw"><table class="hm" id="rtMat"></table></div>
+    </section>
+
+    <section class="act" aria-labelledby="h-rtact">
+      <div class="act-head">
+        <div>
+          <h2 id="h-rtact">مقترحات تنفيذية لتحسين الأداء</h2>
+          <p>مبنية على أسباب الاسترجاع في هذا التقرير، ومرتبة حسب حجم السبب. لكل مقترح خطوات واضحة وهدف قابل للقياس.</p>
+        </div>
+        <span class="act-badge" id="rtBadge"></span>
+      </div>
+      <div class="acts" id="rtActs"></div>
+      <p class="act-foot" id="rtFoot"></p>
+    </section>
+
+    <section aria-labelledby="h-rtd">
+      <h2 id="h-rtd">تفاصيل الحالات</h2>
+      <p class="sub">كل حالة برقم الطلب وسببها. استخدم الفلاتر لعرض شهر أو سبب بعينه.</p>
+      <div class="filters">
+        <label>الشهر <select id="rMonth"></select></label>
+        <label>السبب <select id="rReason"></select></label>
+        <span class="cnt" id="rCount"></span>
+      </div>
+      <div class="tw cases"><table id="rtRows"></table></div>
+    </section>
+
+    <div class="two">
+      <section aria-labelledby="h-rtf">
+        <h2 id="h-rtf" style="margin-bottom:12px">أبرز ما في الأرقام</h2>
+        <ul class="find" id="rtFind"></ul>
+      </section>
+      <section aria-labelledby="h-rtn">
+        <h2 id="h-rtn" style="margin-bottom:12px">ملاحظات على البيانات</h2>
+        <ul class="notes" id="rtNotes"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="view" id="view-mnt" hidden>
+    <section class="over" aria-label="نظرة عامة على الشكاوى">
+      <div>
+        <div class="big" id="mnBig" style="color:#1b4f8a">–</div>
+        <div class="bigcap" id="mnCap"></div>
+      </div>
+      <div class="oright"><div class="stats" id="mnStats"></div></div>
+    </section>
+
+    <section aria-labelledby="h-mns">
+      <h2 id="h-mns">حالة الشكاوى</h2>
+      <p class="sub" id="mnsSub"></p>
+      <div class="tbar" id="mnTbar" role="img" aria-label="توزيع الشكاوى حسب الحالة"></div>
+      <ul class="tleg" id="mnTleg"></ul>
+    </section>
+
+    <section aria-labelledby="h-mnp">
+      <h2 id="h-mnp">الشكاوى حسب المنتج</h2>
+      <p class="sub">توزيع الشكاوى على الكراسي والأسرة والمراتب، مع المغلق والمفتوح من كل منتج.</p>
+      <div class="agg" id="mnProdBar"></div>
+      <div class="tw" style="margin-top:12px"><table id="mnProd"></table></div>
+    </section>
+
+    <section aria-labelledby="h-mnr">
+      <h2 id="h-mnr">أكثر الأعطال لكل منتج</h2>
+      <p class="sub">الأعطال مرتبة من الأكثر إلى الأقل داخل كل منتج، والنسبة من شكاوى المنتج نفسه.</p>
+      <div id="mnRank"></div>
+    </section>
+
+    <section aria-labelledby="h-mnm">
+      <h2 id="h-mnm">الشكاوى في كل شهر</h2>
+      <p class="sub">عدد الشكاوى الشهرية موزعة حسب المنتج.</p>
+      <ul class="legend" id="mnLegend"></ul>
+      <div class="card" style="overflow-x:auto"><div class="sbars" id="mnChart" style="grid-template-columns:repeat(11,minmax(50px,1fr));min-width:620px"></div></div>
+      <div class="tw" style="margin-top:12px"><table id="mnMon"></table></div>
+    </section>
+
+    <section aria-labelledby="h-mno">
+      <h2 id="h-mno">الحالات المفتوحة</h2>
+      <p class="sub" id="mnoSub"></p>
+      <div class="tw cases"><table id="mnOpen"></table></div>
+    </section>
+
+    <section class="act" aria-labelledby="h-mnact">
+      <div class="act-head">
+        <div>
+          <h2 id="h-mnact">مقترحات تنفيذية لتحسين الأداء</h2>
+          <p>مبنية على أعطال الشكاوى وحالاتها في هذا التقرير. لكل مقترح خطوات واضحة وهدف قابل للقياس.</p>
+        </div>
+        <span class="act-badge" id="mnBadge"></span>
+      </div>
+      <div class="acts" id="mnActs"></div>
+      <p class="act-foot" id="mnFoot"></p>
+    </section>
+
+    <section aria-labelledby="h-mnd">
+      <h2 id="h-mnd">تفاصيل الحالات</h2>
+      <p class="sub">كل الشكاوى بتاريخها ومنتجها وعطلها وحالتها. استخدم الفلاتر لعرض شهر أو منتج أو حالة بعينها.</p>
+      <div class="filters">
+        <label>الشهر <select id="mMonth"></select></label>
+        <label>المنتج <select id="mProd"></select></label>
+        <label>الحالة <select id="mStatus"></select></label>
+        <span class="cnt" id="mCount"></span>
+      </div>
+      <div class="tw cases"><table id="mnRows"></table></div>
+    </section>
+
+    <section aria-labelledby="h-mnf">
+      <h2 id="h-mnf" style="margin-bottom:12px">أبرز ما في الأرقام</h2>
+      <ul class="find" id="mnFind"></ul>
+    </section>
+  </div>
+
+  <div class="view" id="view-shn" hidden>
+    <section class="over" aria-label="نظرة عامة على مخزن شناص">
+      <div>
+        <div class="big">64</div>
+        <div class="bigcap">طلب أساسي (كرسي/سرير) تم توصيله من مخزن شناص</div>
+      </div>
+      <div class="oright">
+        <div class="stats">
+          <div class="stat"><b>293</b><span>توصيلات من المخازن الأخرى في السلطنة</span></div>
+          <div class="stat"><b>357</b><span>إجمالي التوصيلات في الفترة</span></div>
+          <div class="stat"><b>17.9%</b><span>حصة مخزن شناص من الإجمالي</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-shn-split">
+      <h2 id="h-shn-split">توزيع التوصيلات حسب المخزن</h2>
+      <p class="sub">من 30 أغسطس إلى 28 نوفمبر 2026، إجمالي 357 توصيلة.</p>
+      <div class="tbar" role="img" aria-label="64 من مخزن شناص و293 من المخازن الأخرى">
+        <div class="seg s-del" style="flex:64">64</div>
+        <div class="seg s-new" style="flex:293">293</div>
+      </div>
+      <ul class="tleg">
+        <li><i class="s-del"></i><span class="tn">مخزن شناص</span><span class="tv">64<small>17.9%</small></span></li>
+        <li><i class="s-new"></i><span class="tn">المخازن الأخرى في السلطنة</span><span class="tv">293<small>82.1%</small></span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="h-shn-cmp">
+      <h2 id="h-shn-cmp">المقارنة مع آخر 3 أشهر قبل استخدام مخزن شناص</h2>
+      <p class="sub">المنطقة المخدومة: الولايات التي تقع شمال الباطنة و3 ولايات من البريمي.</p>
+      <div class="tw"><table>
+        <thead><tr><th>البند</th><th>آخر 3 أشهر قبل مخزن شناص</th><th>من 30/8 إلى 28/11</th><th>الفرق</th><th>التغير</th></tr></thead>
+        <tbody>
+          <tr><td>المنطقة المخدومة بمخزن شناص</td><td>67</td><td>64</td><td>-3</td><td>-4.5%</td></tr>
+          <tr><td>باقي السلطنة</td><td>375</td><td>293</td><td>-82</td><td>-21.9%</td></tr>
+          <tr class="tot"><td>الإجمالي</td><td>442</td><td>357</td><td>-85</td><td>-19.2%</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section aria-labelledby="h-shn-f">
+      <h2 id="h-shn-f" style="margin-bottom:12px">أبرز ما في الأرقام</h2>
+      <ul class="find">
+        <li>تم توصيل 64 طلبًا أساسيًا (كرسي/سرير) من مخزن شناص منذ 30/8 حتى 28/11، بينما بلغ ما وُصّل من المخازن الأخرى في السلطنة 293 طلبًا.</li>
+        <li>في آخر 3 أشهر قبل استخدام المخزن تم توصيل 67 طلبًا للمنطقة المخدومة، أي أن عدد توصيلات المنطقة بقي قريبًا (64 مقابل 67).</li>
+        <li>توصيلات باقي السلطنة نزلت من 375 إلى 293 (-82 توصيلة)، وهي أكبر جزء من الانخفاض الكلي (442 إلى 357).</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="foot">آخر تحديث: 28 نوفمبر 2026 · إعداد محمد رمضان رضوان، رئيس فريق التشغيل</p>
+</div>
+
+<script>
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+
+/* ---------- data (من جرد الصور) ---------- */
+const M=[
+  {name:'يناير',n:1,total:186,del:131,follow:0,new:0,ready:0,cancel:50,ret:2,other:2,dup:1},
+  {name:'فبراير',n:2,total:133,del:99,follow:0,new:0,ready:0,cancel:28,ret:3,other:1,dup:2},
+  {name:'مارس',n:3,total:216,del:164,follow:0,new:0,ready:0,cancel:47,ret:4,other:0,dup:1},
+  {name:'أبريل',n:4,total:139,del:106,follow:0,new:0,ready:0,cancel:31,ret:2,other:0,dup:0},
+  {name:'مايو',n:5,total:121,del:93,follow:1,new:0,ready:0,cancel:26,ret:1,other:0,dup:0},
+  {name:'يونيو',n:6,total:145,del:108,follow:12,new:0,ready:0,cancel:21,ret:4,other:0,dup:0},
+  {name:'يوليو',n:7,total:158,del:103,follow:11,new:0,ready:0,cancel:41,ret:1,other:1,dup:1},
+  {name:'أغسطس',n:8,total:180,del:146,follow:12,new:0,ready:0,cancel:16,ret:4,other:2,dup:0},
+  {name:'سبتمبر',n:9,total:156,del:127,follow:7,new:1,ready:0,cancel:18,ret:2,other:0,dup:1},
+  {name:'أكتوبر',n:10,total:159,del:114,follow:16,new:3,ready:0,cancel:24,ret:1,other:0,dup:1},
+  {name:'نوفمبر',n:11,total:170,del:108,follow:12,new:24,ready:9,cancel:15,ret:1,other:0,dup:1,partial:true,tag:'1–28'}
+];
+const ST=[['del','تم التوصيل'],['follow','للمتابعة'],['new','جديد (يُوصَّل لاحقًا)'],['ready','جاهز للتوصيل'],['cancel','ملغي'],['ret','مسترجع'],['other','طلب من رقم آخر'],['dup','مكرر'],['unc','فرق جرد']];
+const KEYS=['total','del','follow','new','ready','cancel','ret','other','dup','unc'];
+M.forEach(m=>{m.unc=m.total-(m.del+m.follow+m.new+m.ready+m.cancel+m.ret+m.other+m.dup)});
+const T={name:'الإجمالي'};KEYS.forEach(k=>T[k]=M.reduce((a,m)=>a+m[k],0));
+const hasUnc=T.unc>0;
+
+let basis='all';
+const den=m=>basis==='net'?m.total-m.cancel:m.total;
+const rate=m=>m.del/den(m)*100;
+const rateOf=(m,b)=>m.del/(b==='net'?m.total-m.cancel:m.total)*100;
+const f=x=>x.toFixed(1)+'%';
+const $=id=>document.getElementById(id);
+
+function hero(){
+  $('bigRate').textContent=f(rate(T));
+  $('bigCap').textContent=basis==='net'
+    ? `${T.del} من ${T.total-T.cancel} طلبًا بعد استبعاد ${T.cancel} ملغيًا`
+    : `${T.del} من ${T.total} طلبًا تم توصيلها`;
+  $('stats').innerHTML=
+    `<div class="stat"><b>${T.total}</b><span>إجمالي الطلبات</span></div>`+
+    `<div class="stat"><b>${T.del}</b><span>تم التوصيل</span></div>`+
+    `<div class="stat"><b>${T.total-T.del}</b><span>لم يكتمل توصيلها</span></div>`;
+  $('b-all').setAttribute('aria-pressed',basis==='all');
+  $('b-net').setAttribute('aria-pressed',basis==='net');
+}
+
+function legend(){
+  $('legend').innerHTML=ST.filter(([k])=>T[k]>0)
+    .map(([k,l])=>`<li><i class="s-${k}"></i>${l}</li>`).join('');
+}
+
+function cards(){
+  const avg=rate(T);
+  $('cards').innerHTML=M.map(m=>{
+    const r=rate(m);
+    const stack=ST.filter(([k])=>m[k]>0).map(([k,l])=>`<i class="s-${k}" style="flex:${m[k]} 1 0" title="${l}: ${m[k]}"></i>`).join('');
+    const list=ST.filter(([k])=>m[k]>0).map(([k,l])=>`<li><i class="s-${k}"></i>${l}<b>${m[k]}</b></li>`).join('');
+    return `<article class="mc">
+      <div class="mh"><b>${m.name}</b>${m.partial?`<span class="tag">جزئي ${m.tag}</span>`:''}</div>
+      <div class="ring${r<avg-0.05?' low':''}" style="--p:${r.toFixed(2)}"><span>${f(r)}</span></div>
+      <p class="mcnt">${m.del} من ${den(m)} طلب</p>${(m.new+m.ready)>0?`<p class="mcnt" style="text-align:center">بعد توصيل ${m.ready>0?'الجديد والجاهز':'الجديد'}: <b>\u2066${f((m.del+m.new+m.ready)/den(m)*100)}\u2069</b></p>`:''}
+      <div class="mstack">${stack}</div>
+      <ul class="mlist">${list}</ul></article>`;
+  }).join('');
+}
+
+function trend(){
+  const box=$('trend').parentNode;
+  const W=Math.max(Math.round(box.clientWidth-24),M.length*64),H=250,pl=44,pr=14,pt=32,pb=40,lo=40,hi=100;
+  $('trend').style.width=W+'px';$('trend').style.maxWidth='none';box.style.overflowX='auto';
+  const ph=H-pt-pb, inset=Math.min(40,W*0.08);
+  const x0=pl+inset+16, x1=W-pr-inset;
+  const y=v=>pt+ph*(1-(v-lo)/(hi-lo));
+  const x=i=>x1-(x1-x0)*(i/(M.length-1));
+  const iso=(t,n)=>'⁧'+t+' ⁦'+n+'⁩⁩';
+  const narrow=W<480;
+  $('trend').setAttribute('viewBox','0 0 '+W+' '+H);
+  let s='';
+  [40,60,80,100].forEach(g=>{
+    s+=`<line class="gl" x1="${pl}" x2="${W-pr}" y1="${y(g)}" y2="${y(g)}"/>`;
+    s+=`<text class="tx" x="${pl-8}" y="${y(g)+4}" text-anchor="end">${g}%</text>`;
+  });
+  const a=rate(T);
+  s+=`<line x1="${pl}" x2="${W-pr}" y1="${y(a)}" y2="${y(a)}" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 4"/>`;
+  s+=`<text class="tx" x="${W-pr}" y="${y(a)-6}" text-anchor="end">${iso('المتوسط',f(a))}</text>`;
+  const pts=M.map((m,i)=>[x(i),y(rate(m)),rate(m)]);
+  s+=`<polyline fill="none" stroke="var(--c-del)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+  M.forEach((m,i)=>{
+    const [px,py,v]=pts[i];
+    const last=i===M.length-1;
+    if(m.partial){
+      const g=(m.del+m.new+m.ready)/den(m)*100, gy=y(g);
+      s+=`<line x1="${px}" x2="${px}" y1="${py}" y2="${gy}" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="2 4"/>`;
+      s+=`<circle cx="${px}" cy="${gy}" r="5.5" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>`;
+      s+=`<text class="gh" x="${px+11}" y="${gy+4}" text-anchor="start">${iso('متوقعة',f(g))}</text>`;
+    }
+    s+=`<circle cx="${px}" cy="${py}" r="${last?7:5}" fill="${last?'var(--surface)':'var(--c-del)'}" stroke="var(--c-del)" stroke-width="${last?3:2}"/>`;
+    s+=`<text class="vl" x="${px}" y="${py+(last?24:-11)}" text-anchor="middle">${f(v)}</text>`;
+    s+=`<text class="mo" x="${px}" y="${H-pb+24}" text-anchor="middle">${m.name}${m.tag&&!narrow?' ('+m.tag+')':''}</text>`;
+  });
+  $('trend').innerHTML=s;
+  $('trendSub').textContent=basis==='net'
+    ? 'النسبة بعد استبعاد الطلبات الملغاة من المقام.'
+    : 'النسبة من إجمالي الطلبات المسجلة في كل شهر.';
+}
+
+function table(){
+  const head=`<tr><th>الشهر</th><th>إجمالي الطلبات</th><th>تم التوصيل</th><th>للمتابعة</th><th>جديد</th><th>جاهز</th><th>ملغي</th><th>مسترجع</th><th>رقم آخر</th><th>مكرر</th>${hasUnc?'<th>فرق جرد</th>':''}<th>النسبة الإجمالية</th><th>النسبة الصافية</th></tr>`;
+  const line=(m,cls)=>{
+    const ra=rateOf(m,'all'), rn=rateOf(m,'net');
+    const low=!cls&&ra<rateOf(T,'all')-0.05?' low':'';
+    return `<tr class="${cls||''}"><td>${m.name}${m.tag?' ('+m.tag+')':''}</td><td>${m.total}</td><td>${m.del}</td><td>${m.follow||'–'}</td><td>${m.new||'–'}</td><td>${m.ready||'–'}</td><td>${m.cancel||'–'}</td><td>${m.ret||'–'}</td><td>${m.other||'–'}</td><td>${m.dup||'–'}</td>${hasUnc?`<td>${m.unc||'–'}</td>`:''}<td class="rt${low}">${f(ra)}</td><td class="rt">${f(rn)}</td></tr>`;
+  };
+  $('tbl').innerHTML=head+M.map(m=>line(m)).join('')+line(T,'tot');
+}
+
+function findings(){
+  const done=M.filter(m=>!m.partial);
+  const byRate=[...done].sort((a,b)=>rateOf(b,'all')-rateOf(a,'all'));
+  const [b1,b2]=byRate, low=byRate[byRate.length-1];
+  const cur=M[M.length-1], prev=M[M.length-2];
+  const undel=T.total-T.del;
+  const L=[
+    `أعلى نسبة بين الأشهر المكتملة: ${b1.name} (${f(rateOf(b1,'all'))}) و${b2.name} (${f(rateOf(b2,'all'))}).`,
+    `أدنى نسبة بين الأشهر المكتملة: ${low.name} (${f(rateOf(low,'all'))})، وبلغت إلغاءاته ${low.cancel} طلبًا أي ${f(low.cancel/low.total*100)} من طلباته.`,
+    `الإلغاء هو السبب الأول لعدم التوصيل: ${T.cancel} طلبًا من ${undel} غير موصَّلة (${f(T.cancel/undel*100)}). باستبعاده ترتفع النسبة العامة من ${f(rateOf(T,'all'))} إلى ${f(rateOf(T,'net'))}.`,
+    `${cur.name} (${cur.tag}): ${cur.del} من ${cur.total} طلبًا (${f(rateOf(cur,'all'))}). يوجد ${cur.new} طلبًا جديدًا و${cur.ready} طلبات جاهزة للتوصيل، وبتوصيلها تصل النسبة إلى ${f((cur.del+cur.new+cur.ready)/cur.total*100)}.`,
+    `${prev.name}: ${f(rateOf(prev,'all'))} مع ${prev.new} طلبات جديدة تُوصَّل لاحقًا، وبتوصيلها تصبح ${f((prev.del+prev.new)/prev.total*100)}.`,
+    `طلبات «للمتابعة» بلغت ${T.follow} طلبًا خلال الفترة، والمسترجعة ${T.ret}.`,
+    `طلبات «من رقم آخر»: ${T.other}، والطلبات المكررة: ${T.dup}. وهي محسوبة كحالات مستقلة ضمن إجمالي الطلبات.`
+  ];
+  $('find').innerHTML=L.map(t=>`<li>${t}</li>`).join('');
+  const N=[
+    `نسبة التوصيل = تم التوصيل ÷ إجمالي الطلبات المسجلة. النسبة الصافية تستبعد الملغي من المقام.`,
+    `الطلبات «الجديدة» تُوصَّل في الفترة التالية، ولذلك تظهر منفصلة عن «تم التوصيل» في كل شهر.`,
+    `نوفمبر جزئي: الجرد من 1 إلى 28 نوفمبر، فنسبته قابلة للتغير مع توصيل الطلبات الجديدة والجاهزة.`
+  ];
+  if(hasUnc) N.push(`يوجد فرق جرد في بعض الأشهر، وهو ظاهر في الجدول.`);
+  $('notes').innerHTML=N.map(t=>`<li>${t}</li>`).join('');
+}
+function setBasis(b){basis=b;hero();cards();trend();}
+$('b-all').addEventListener('click',()=>setBasis('all'));
+$('b-net').addEventListener('click',()=>setBasis('net'));
+
+function totalbar(){
+  const items=ST.filter(([k])=>T[k]>0);
+  $('totalSub').textContent=`${T.total} طلبًا من يناير حتى 28 نوفمبر، موزعة على الحالات.`;
+  $('tbar').innerHTML=items.map(([k,l])=>{
+    const pc=T[k]/T.total*100;
+    return `<span class="seg s-${k}" style="flex:${T[k]} 1 0" title="${l}: ${T[k]} (${f(pc)})">${pc>=4?T[k]:''}</span>`;
+  }).join('');
+  $('tleg').innerHTML=items.map(([k,l])=>`<li><i class="s-${k}"></i><span class="tn">${l}</span><span class="tv">${T[k]}<small>${f(T[k]/T.total*100)}</small></span></li>`).join('');
+}
+hero();legend();cards();trend();table();findings();totalbar();
+const CX=[[1,"c",1353,"عدم توفر المبلغ",1],[1,"c",1360,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1363,"رفض ذكر السبب",1],[1,"c",1367,"عدم توفر المبلغ",1],[1,"c",1389,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1395,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1397,"رفض ذكر السبب",1],[1,"c",1418,"رفض ذكر السبب",1],[1,"c",1427,"عدم توفر المبلغ",1],[1,"c",1434,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1436,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1437,"رفض المريض استخدام المنتج",1],[1,"c",1447,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1454,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[1,"c",1455,"شراء من منافس",1],[1,"c",1456,"شراء من منافس",1],[1,"c",1477,"عدم توفر المبلغ",1],[1,"c",1497,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1499,"عدم توفر المبلغ",1],[1,"c",1503,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1506,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1510,"عميل غير جاد",1],[1,"c",1511,"عميل غير جاد",1],[1,"c",1513,"عدم توفر المبلغ",1],[1,"c",1529,"توفر له من جهة خيرية / حكومية",1],[1,"c",1533,"توفر له من جهة خيرية / حكومية",1],[1,"c",1537,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1541,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1555,"مرور أكثر من 6 شهور على الطلب",5],[1,"c",1557,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1558,"شراء من منافس",1],[1,"c",1560,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1561,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1568,"شراء من منافس",1],[1,"c",1571,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1573,"عدم توفر المبلغ",1],[1,"c",1576,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1577,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1578,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1582,"تأخر الشحنة",1],[1,"c",1583,"تأخر الشحنة",1],[1,"c",1588,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1591,"مرور أكثر من 6 شهور على الطلب",1],[1,"c",1594,"العميل غيّر رأيه",1],[1,"c",1601,"العميل غيّر رأيه",1],[1,"c",1602,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1605,"رفض المريض استخدام المنتج",1],[2,"c",1617,"تأخر الشحنة",1],[2,"c",1618,"شراء من منافس",1],[2,"c",1623,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1624,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1625,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1628,"تأخر الشحنة",1],[2,"c",1631,"عدم توفر المبلغ",1],[2,"c",1632,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1633,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1635,"توفر له من جهة خيرية / حكومية",1],[2,"c",1640,"عميل غير جاد",1],[2,"c",1663,"توفر له من جهة خيرية / حكومية",1],[2,"c",1665,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1667,"العميل غيّر رأيه",1],[2,"c",1668,"عدم توفر المبلغ",1],[2,"c",1673,"عدم توفر المبلغ",1],[2,"c",1684,"وفاة المريض",1],[2,"c",1709,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1722,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1724,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1728,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1738,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1743,"وفاة المريض",1],[2,"c",1744,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[2,"c",1751,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1756,"مرور أكثر من 6 شهور على الطلب",1],[2,"c",1777,"إلغاء بنصيحة الطبيب",1],[3,"c",1809,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1818,"رفض المريض استخدام المنتج",1],[3,"c",1823,"توفر له من جهة خيرية / حكومية",1],[3,"c",1824,"توفر له من جهة خيرية / حكومية",1],[3,"c",1828,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1852,"توفر له من جهة خيرية / حكومية",1],[3,"c",1862,"عدم توفر المبلغ",1],[3,"c",1870,"شراء من منافس",1],[3,"c",1871,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1894,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1902,"عدم توفر المبلغ",1],[3,"c",1909,"وفاة المريض",1],[3,"c",1932,"رفض المريض استخدام المنتج",3],[3,"c",1933,"عدم توفر المبلغ",1],[3,"c",1940,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1946,"وفاة المريض",1],[3,"c",1947,"رفض ذكر السبب",1],[3,"c",1964,"رفض المريض استخدام المنتج",1],[3,"c",1971,"وفاة المريض",1],[3,"c",1980,"توفر له من جهة خيرية / حكومية",1],[3,"c",1981,"لا يناسب المستخدم",1],[3,"c",1988,"وفاة المريض",1],[3,"c",1992,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",1996,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",2025,"العميل غيّر رأيه",1],[3,"c",2043,"شراء من منافس",1],[3,"c",2060,"مرور أكثر من 6 شهور على الطلب",2],[3,"c",2076,"وفاة المريض",1],[3,"c",2081,"وفاة المريض",1],[3,"c",2085,"عدم توفر المبلغ",1],[3,"c",2097,"رفض المريض استخدام المنتج",1],[3,"c",2101,"تأخر الشحنة",1],[3,"c",2104,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",2106,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",2107,"رفض ذكر السبب",1],[3,"c",2108,"لا يناسب المستخدم",1],[3,"c",2119,"توفر له من جهة خيرية / حكومية",1],[3,"c",2124,"مرور أكثر من 6 شهور على الطلب",1],[3,"c",2129,"تأخر الشحنة",1],[3,"c",2133,"شراء من منافس",1],[3,"c",2137,"وفاة المريض",1],[3,"c",2138,"شراء من منافس",1],[3,"c",2145,"شراء من منافس",1],[3,"c",2146,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2153,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[4,"c",2158,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2161,"عدم توفر المبلغ",1],[4,"c",2168,"رفض المريض استخدام المنتج",1],[4,"c",2170,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2171,"عميل غير جاد",1],[4,"c",2182,"تأخر الشحنة",1],[4,"c",2198,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2199,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2200,"رفض المريض استخدام المنتج",1],[4,"c",2207,"تأخر الشحنة",1],[4,"c",2209,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2225,"عدم توفر المبلغ",1],[4,"c",2226,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2236,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2245,"رفض ذكر السبب",1],[4,"c",2248,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2250,"تأخر الشحنة",1],[4,"c",2254,"توفر له من جهة خيرية / حكومية",1],[4,"c",2255,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2261,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2263,"عدم توفر المبلغ",1],[4,"c",2280,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2281,"شراء من منافس",1],[4,"c",2295,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2301,"عدم توفر المبلغ",1],[4,"c",2319,"مرور أكثر من 6 شهور على الطلب",1],[4,"c",2326,"رفض ذكر السبب",1],[4,"c",2340,"وفاة المريض",1],[4,"c",2345,"عميل غير جاد",2],[5,"c",2361,"توفر له من جهة خيرية / حكومية",1],[5,"c",2362,"مرور أكثر من 6 شهور على الطلب",4],[5,"c",2364,"رفض المريض استخدام المنتج",1],[5,"c",2366,"توفر له من جهة خيرية / حكومية",1],[5,"c",2370,"رفض المريض استخدام المنتج",1],[5,"c",2374,"عدم توفر المبلغ",1],[5,"c",2381,"توفر له من جهة خيرية / حكومية",1],[5,"c",2382,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2384,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2390,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2395,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2396,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2410,"رفض المريض استخدام المنتج",1],[5,"c",2421,"عدم توفر المبلغ",2],[5,"c",2423,"تأخر الشحنة",1],[5,"c",2436,"وفاة المريض",1],[5,"c",2439,"العميل غيّر رأيه",1],[5,"c",2444,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[5,"c",2454,"العميل غيّر رأيه",1],[5,"c",2455,"العميل غيّر رأيه",1],[5,"c",2462,"مرور أكثر من 6 شهور على الطلب",1],[5,"c",2485,"لا يناسب المستخدم",1],[6,"c",2496,"توفر له من جهة خيرية / حكومية",1],[6,"c",2513,"شراء من منافس",1],[6,"c",2515,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[6,"c",2517,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[6,"c",2524,"رفض المريض استخدام المنتج",1],[6,"c",2539,"العميل غيّر رأيه",1],[6,"c",2557,"لا يناسب المستخدم",1],[6,"c",2561,"تأخر الشحنة",1],[6,"c",2567,"توفر له من جهة خيرية / حكومية",1],[6,"c",2577,"شراء من منافس",1],[6,"c",2578,"توفر له من جهة خيرية / حكومية",1],[6,"c",2579,"توفر له من جهة خيرية / حكومية",1],[6,"c",2580,"توفر له من جهة خيرية / حكومية",1],[6,"c",2587,"تأخر الشحنة",1],[6,"c",2597,"وفاة المريض",1],[6,"c",2605,"عميل غير جاد",1],[6,"c",2624,"عدم توفر المبلغ",1],[6,"c",2661,"إلغاء بنصيحة الطبيب",1],[6,"c",2672,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[6,"c",2678,"عدم توفر المبلغ",1],[6,"c",2683,"إلغاء بنصيحة الطبيب",1],[7,"c",2695,"رفض ذكر السبب",1],[7,"c",2705,"شراء من منافس",1],[7,"c",2706,"رفض المريض استخدام المنتج",1],[7,"c",2734,"رفض المريض استخدام المنتج",1],[7,"c",2741,"توفر له من جهة خيرية / حكومية",1],[7,"c",2743,"توفر له من جهة خيرية / حكومية",1],[7,"c",2746,"عدم توفر المبلغ",1],[7,"c",2747,"لا يناسب المستخدم",1],[7,"c",2751,"رفض المريض استخدام المنتج",1],[7,"c",2754,"عدم توفر المبلغ",1],[7,"c",2773,"توفر له من جهة خيرية / حكومية",1],[7,"c",2784,"شراء من منافس",1],[7,"c",2786,"تأخر الشحنة",1],[7,"c",2787,"لا يناسب المستخدم",1],[7,"c",2793,"تأخر الشحنة",2],[7,"c",2798,"توفر له من جهة خيرية / حكومية",1],[7,"c",2799,"لا يناسب المستخدم",1],[7,"c",2800,"تأخر الشحنة",1],[7,"c",2805,"تأخر الشحنة",1],[7,"c",2809,"تأخر الشحنة",1],[7,"c",2818,"تأخر الشحنة",1],[7,"c",2824,"تأخر الشحنة",1],[7,"c",2825,"تأخر الشحنة",1],[7,"c",2827,"تأخر الشحنة",1],[7,"c",2831,"تأخر الشحنة",1],[7,"c",2835,"تأخر الشحنة",1],[7,"c",2841,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[7,"c",2842,"شراء من منافس",1],[7,"c",2844,"تأخر الشحنة",1],[7,"c",2845,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[7,"c",2846,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[7,"c",2848,"شراء من منافس",1],[7,"c",2861,"تأخر الشحنة",1],[7,"c",2862,"تأخر الشحنة",1],[7,"c",2864,"لا يحتاج المنتج (شُفي / غير محتاج)",2],[7,"c",2876,"إلغاء بنصيحة الطبيب",1],[7,"c",2879,"إلغاء بنصيحة الطبيب",1],[7,"c",2882,"شراء من منافس",1],[7,"c",2886,"إلغاء بنصيحة الطبيب",1],[8,"c",2914,"إلغاء بنصيحة الطبيب",1],[8,"c",2917,"عدم توفر المبلغ",1],[8,"c",2922,"لا يناسب المستخدم",1],[8,"c",2942,"شراء من منافس",1],[8,"c",2943,"شراء من منافس",1],[8,"c",2945,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[8,"c",2950,"لا يناسب المستخدم",1],[8,"c",2974,"رفض الاستلام",1],[8,"c",3002,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[8,"c",3004,"شراء من منافس",1],[8,"c",3024,"عميل غير جاد",1],[8,"c",3034,"عميل غير جاد",1],[8,"c",3041,"عدم توفر المبلغ",1],[8,"c",3091,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[8,"c",3110,"عدم توفر المبلغ",1],[8,"c",3121,"مواصفات الكرسي",1],[9,"c",3151,"عدم توفر المبلغ",1],[9,"c",3153,"توفر له من جهة خيرية / حكومية",1],[9,"c",3170,"عدم توفر المبلغ",2],[9,"c",3171,"توفر له من جهة خيرية / حكومية",1],[9,"c",3173,"العميل غيّر رأيه",1],[9,"c",3184,"توفر له من جهة خيرية / حكومية",1],[9,"c",3194,"العميل غيّر رأيه",1],[9,"c",3200,"العميل غيّر رأيه",1],[9,"c",3201,"توفر له من جهة خيرية / حكومية",1],[9,"c",3212,"إلغاء بنصيحة الطبيب",1],[9,"c",3224,"توفر له من جهة خيرية / حكومية",1],[9,"c",3236,"عدم توفر المبلغ",1],[9,"c",3264,"وفاة المريض",1],[9,"c",3283,"إلغاء بنصيحة الطبيب",1],[9,"c",3290,"العميل غيّر رأيه",1],[9,"c",3314,"شراء من منافس",1],[9,"c",3342,"العميل غيّر رأيه",1],[10,"c",3374,"شراء من منافس",1],[10,"c",3413,"عدم توفر المبلغ",1],[10,"c",3417,"عدم توفر المبلغ",1],[10,"c",3420,"توفر له من جهة خيرية / حكومية",1],[10,"c",3428,"وفاة المريض",1],[10,"c",3438,"عدم توفر المبلغ",1],[10,"c",3440,"عميل غير جاد",8],[10,"c",3467,"لا يناسب المستخدم",1],[10,"c",3474,"عميل غير جاد",1],[10,"c",3492,"توفر له من جهة خيرية / حكومية",1],[10,"c",3550,"العميل غيّر رأيه",1],[10,"c",3587,"عدم توفر المبلغ",1],[10,"c",3588,"عدم توفر المبلغ",1],[10,"c",3598,"العميل غيّر رأيه",1],[10,"c",3640,"توفر له من جهة خيرية / حكومية",1],[10,"c",3662,"عدم توفر المبلغ",1],[10,"c",3664,"إلغاء بنصيحة الطبيب",1],[11,"c",3690,"لا يناسب المستخدم",1],[11,"c",3691,"توفر له من جهة خيرية / حكومية",1],[11,"c",3705,"لا يناسب المستخدم",1],[11,"c",3730,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[11,"c",3746,"توفر له من جهة خيرية / حكومية",1],[11,"c",3747,"مواصفات الكرسي",1],[11,"c",3772,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[11,"c",3824,"توفر له من جهة خيرية / حكومية",1],[11,"c",3831,"عدم توفر المبلغ",1],[11,"c",3847,"لا يناسب المستخدم",1],[11,"c",3862,"رفض المريض استخدام المنتج",1],[11,"c",3873,"العميل غيّر رأيه",1],[11,"c",3887,"عدم توفر المبلغ",1],[11,"c",3949,"لا يحتاج المنتج (شُفي / غير محتاج)",1],[11,"c",4047,"رفض المريض استخدام المنتج",1]];
+const MN={1:'يناير',2:'فبراير',3:'مارس',4:'أبريل',5:'مايو',6:'يونيو',7:'يوليو',8:'أغسطس',9:'سبتمبر',10:'أكتوبر',11:'نوفمبر'}, MS=[1,2,3,4,5,6,7,8,9,10,11];
+function cxAgg(){
+  const rows=CX;
+  const by={};
+  rows.forEach(r=>{const o=(by[r[3]]=by[r[3]]||{r:r[3],t:0,m:{}});o.t+=r[4];o.m[r[0]]=(o.m[r[0]]||0)+r[4];});
+  const list=Object.values(by).sort((a,b)=>b.t-a.t||a.r.localeCompare(b.r,'ar'));
+  const mt={};MS.forEach(m=>mt[m]=rows.filter(x=>x[0]===m).reduce((a,x)=>a+x[4],0));
+  return {rows,list,total:rows.reduce((a,x)=>a+x[4],0),mt,orders:rows.length};
+}
+const REASON_COL={
+  'مرور أكثر من 6 شهور على الطلب':['#6b778d','#fff'],
+  'عدم توفر المبلغ':['#f08a4b','#3a1a05'],
+  'تأخر الشحنة':['#f3bb4a','#3a2800'],
+  'رفض المريض استخدام المنتج':['#d0405f','#fff'],
+  'توفر له من جهة خيرية / حكومية':['#17857a','#fff'],
+  'عميل غير جاد':['#a8467f','#fff'],
+  'لا يحتاج المنتج (شُفي / غير محتاج)':['#2f6fb5','#fff'],
+  'العميل غيّر رأيه':['#7cc3f0','#06303f'],
+  'شراء من منافس':['#7a52c7','#fff'],
+  'وفاة المريض':['#3d4658','#fff'],
+  'لا يناسب المستخدم':['#9bd36a','#17300a'],
+  'إلغاء بنصيحة الطبيب':['#c9a227','#2e2300'],
+  'رفض ذكر السبب':['#b9a8e8','#241a4a'],
+  'رفض الاستلام':['#e88aa0','#4a0f1f'],
+  'مواصفات الكرسي':['#5fb3a8','#06302b']
+};
+const rc=r=>REASON_COL[r]||['#8790a6','#ffffff'];
+function vbars(A){
+  const max=A.list[0].t;
+  $('cxVBars').innerHTML=A.list.map(x=>`<div class="vb"><span class="pc">${f(x.t/A.total*100)}</span><div class="bar" style="height:${Math.max(10,Math.round(x.t/max*190))}px;background:${rc(x.r)[0]}" title="${x.r}: ${x.t}"></div><span class="ct">${x.t} حالة</span><span class="nm">${x.r}</span></div>`).join('');
+}
+function agg(C){
+  $('cxAgg').innerHTML=`<div class="aggrow"><div class="al">حالات الإلغاء<small>${C.total} حالة</small></div><div class="astack">${C.list.map(x=>{const pc=x.t/C.total*100;return `<span style="flex:${x.t} 1 0;background:${rc(x.r)[0]};color:${rc(x.r)[1]}" title="${x.r}: ${x.t} (${f(pc)})">${pc>=7?f(pc):''}</span>`}).join('')}</div></div>`;
+  $('cxLeg').innerHTML=`<tr><th>السبب</th><th>الحالات</th><th>النسبة</th></tr>`+
+    C.list.map(x=>`<tr><td><i class="dot" style="background:${rc(x.r)[0]}"></i>${x.r}</td><td>${x.t}</td><td class="rt">${f(x.t/C.total*100)}</td></tr>`).join('')+
+    `<tr class="tot"><td>الإجمالي</td><td>${C.total}</td><td>100%</td></tr>`;
+}
+function matrix(id,A,rgb){
+  const head=`<tr><th>السبب</th>${MS.map(m=>`<th>${MN[m]}${m===11?' (جزئي)':''}<small>${A.mt[m]} حالة</small></th>`).join('')}<th>الإجمالي</th><th>النسبة</th></tr>`;
+  const body=A.list.map(x=>`<tr><td>${x.r}</td>${MS.map(m=>{const n=x.m[m]||0,sh=A.mt[m]?n/A.mt[m]:0;return n?`<td style="background:rgba(${rgb},${(0.08+sh*0.62).toFixed(2)})">${n}<small>${f(sh*100)}</small></td>`:'<td class="z">–</td>'}).join('')}<td><b>${x.t}</b></td><td class="rt">${f(x.t/A.total*100)}</td></tr>`).join('');
+  const foot=`<tr class="tot"><td>الإجمالي</td>${MS.map(m=>`<td>${A.mt[m]||'–'}</td>`).join('')}<td>${A.total}</td><td>100%</td></tr>`;
+  $(id).innerHTML=head+body+foot;
+}
+function cases(){
+  const m=$('fMonth').value,r=$('fReason').value;
+  const rows=CX.filter(x=>(m==='all'||String(x[0])===m)&&(r==='all'||x[3]===r)).sort((a,b)=>a[2]-b[2]);
+  const units=rows.reduce((a,x)=>a+x[4],0);
+  $('fCount').textContent=units===rows.length?`${rows.length} حالة`:`${rows.length} طلبًا · ${units} حالة`;
+  $('cxRows').innerHTML='<tr><th>رقم الطلب</th><th>الشهر</th><th>الكمية</th><th>السبب</th></tr>'+
+    rows.map(x=>`<tr><td>${x[2]}</td><td>${MN[x[0]]}</td><td>${x[4]>1?`<b>${x[4]}</b>`:x[4]}</td><td style="text-align:start">${x[3]}</td></tr>`).join('');
+}
+function actions(C,f){
+  const g=k=>C.list.find(x=>x.r.startsWith(k))||{t:0,m:{}};
+  const pc=x=>f(x/C.total*100);
+  const six=g('مرور'),fund=g('عدم توفر'),ch=g('توفر له'),delay=g('تأخر'),comp=g('شراء'),nj=g('عميل غير'),chg=g('العميل غيّر'),rej=g('رفض المريض'),fit=g('لا يناسب'),nr=g('رفض ذكر');
+  const soft=nj.t+chg.t+rej.t+fit.t;
+  const dm=MS.reduce((a,m)=>(delay.m[m]||0)>(delay.m[a]||0)?m:a,1);
+  const after=MS.filter(m=>m>=7&&six.m[m]).length>0;
+  const A=[
+    {pr:'عالية',hi:1,t:'منع تراكم الطلبات القديمة',
+     why:`${six.t} حالة (${pc(six.t)}) أُلغيت لمرور أكثر من 6 شهور${after?'':'، وكلها في النصف الأول من العام'}.`,
+     s:['قرار نهائي بالتنفيذ أو الإغلاق قبل اكتمال 90 يومًا مع تسجيل السبب.'],
+     g:'صفر طلبات تُلغى بسبب مرور المدة.'},
+    {pr:'عالية',hi:1,t:'معالجة عدم توفر المبلغ',
+     why:`${fund.t} حالة (${pc(fund.t)}) وتظهر في ${MS.filter(m=>fund.m[m]).length} شهرًا من 11.`,
+     s:['التأكد من قدرة العميل على الدفع قبل تأكيد الطلب.'],
+     g:'خفض هذا السبب إلى النصف خلال ربع سنة.'},
+    {pr:'عالية',hi:1,t:'الاستفادة من الجهات الخيرية والحكومية',
+     why:`${ch.t} حالة (${pc(ch.t)}) حصل فيها العميل على المنتج من جهة أخرى.`,
+     s:['حصر الجهات الأكثر تكرارًا وفتح قناة تواصل معها لتوريد المنتجات لها مباشرة.'],
+     g:'تحويل جزء من هذه الحالات إلى طلبات توريد للجهات.'},
+    {pr:'عالية',hi:1,t:'ضبط الشحنات وعدم التأخر',
+     why:`${delay.t} حالة (${pc(delay.t)})، أعلاها في ${MN[dm]} بـ ${delay.m[dm]||0} حالة.`,
+     s:['إعلان مدة توريد واضحة للعميل عند الطلب.','مراجعة أسباب التأخر.'],
+     g:'لا يزيد الإلغاء بسبب التأخر عن حالتين في الشهر.'}
+  ];
+  $('actBadge').textContent=A.length+' مقترحات';
+  $('cxActs').innerHTML=A.map((a,i)=>`<article class="ac${a.hi?' hi':''}"><div class="ac-top"><span class="ac-n">${i+1}</span><span class="ac-t">${a.t}</span><span class="ac-pr">أولوية ${a.pr}</span></div><p class="ac-why">${a.why}</p><ol>${a.s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ac-goal">الهدف المقترح: <span>${a.g}</span></div></article>`).join('');
+  $('actFoot').innerHTML=`<b>المتابعة:</b> تُقاس النتائج شهريًا في هذا التقرير بمقارنة عدد حالات كل سبب مع الشهر السابق.`;
+}
+function cx(){
+  const f=x=>'\u2066'+x.toFixed(1)+'%\u2069';
+  const C=cxAgg(),top=C.list[0],sec=C.list[1];
+  $('cxBig').textContent=C.total;
+  $('cxCap').textContent=`حالة إلغاء من ${C.orders} طلبًا، وبعض الطلبات تضم أكثر من قطعة`;
+  const peak=MS.reduce((a,m)=>C.mt[m]>C.mt[a]?m:a,1);
+  $('cxStats').innerHTML=
+    `<div class="stat"><b class="sm">${top.r}</b><span>أكثر الأسباب · ${f(top.t/C.total*100)}</span></div>`+
+    `<div class="stat"><b class="sm">${sec.r}</b><span>السبب الثاني · ${f(sec.t/C.total*100)}</span></div>`+
+    `<div class="stat"><b>${MN[peak]}</b><span>أعلى شهر · ${C.mt[peak]} حالة</span></div>`;
+  $('cxcSub').textContent=`${C.total} حالة إلغاء، مرتبة من الأكثر إلى الأقل. النسبة من إجمالي حالات الإلغاء.`;
+  vbars(C); matrix('cxMatC',C,'216,80,107'); agg(C);
+  $('fMonth').innerHTML='<option value="all">كل الأشهر</option>'+MS.map(m=>`<option value="${m}">${MN[m]}</option>`).join('');
+  $('fReason').innerHTML='<option value="all">كل الأسباب</option>'+C.list.map(x=>`<option>${x.r}</option>`).join('');
+  ['fMonth','fReason'].forEach(id=>$(id).addEventListener('change',cases));
+  cases();
+
+  const g=k=>C.list.find(x=>x.r.startsWith(k));
+  const six=g('مرور'),fund=g('عدم توفر'),delay=g('تأخر'),ch=g('توفر له');
+  const sixH1=MS.filter(m=>m<=6).reduce((a,m)=>a+(six.m[m]||0),0);
+  const sixLast=MS.filter(m=>m>=7&&six.m[m]);
+  const dm=MS.filter(m=>delay.m[m]>0), dmax=dm.reduce((a,m)=>delay.m[m]>delay.m[a]?m:a,dm[0]);
+  const F=[
+    `«${top.r}» أكثر الأسباب: ${top.t} حالة من ${C.total} (${f(top.t/C.total*100)})، ${sixLast.length?`منها ${sixH1} حالة من يناير إلى يونيو و${six.t-sixH1} بعدها`:'وكلها في النصف الأول من العام (يناير–يونيو)، ولم تتكرر بعد يونيو'}.`,
+    `«${fund.r}» السبب الثاني بـ ${fund.t} حالة (${f(fund.t/C.total*100)}) ويظهر في ${MS.filter(m=>fund.m[m]).length===11?'كل الأشهر الـ 11':MS.filter(m=>fund.m[m]).length+' أشهر'}.`,
+    `«${delay.r}» ${delay.t} حالة (${f(delay.t/C.total*100)})، أعلاها في ${MN[dmax]} بـ ${delay.m[dmax]} حالة.`,
+    `«${ch.r}» تكرر في ${MS.filter(m=>ch.m[m]).length} أشهر بإجمالي ${ch.t} حالة (${f(ch.t/C.total*100)}).`,
+    `أعلى شهر في الإلغاء ${MN[peak]} بـ ${C.mt[peak]} حالة، وأقله ${MN[MS.reduce((a,m)=>C.mt[m]<C.mt[a]?m:a,1)]} بـ ${Math.min(...MS.map(m=>C.mt[m]))} (نوفمبر جزئي).`
+  ];
+  $('cxFind').innerHTML=F.map(t=>`<li>${t}</li>`).join('');
+
+  const multi=CX.filter(r=>r[4]>1).sort((x,y)=>x[2]-y[2]);
+  const mm=M.filter(m=>MS.includes(m.n));
+  const dC=mm.map(m=>({n:m.name,d:m.cancel-C.mt[m.n]})).filter(x=>x.d!==0);
+  const dl=a=>a.map(x=>`${x.n} (${x.d})`).join('، ');
+  const N=[
+    `النسب محسوبة من إجمالي حالات الإلغاء (${C.total}) من يناير حتى 28 نوفمبر.`,
+    `بعض الطلبات تضم أكثر من قطعة، وكل قطعة محسوبة حالة مستقلة: ${multi.map(r=>`${r[2]} (${r[4]===2?'قطعتان':r[4]+' قطع'})`).join('، ')}. لذلك تبلغ حالات الإلغاء ${C.total} حالة من ${C.orders} طلبًا.`,
+    dC.length?`فروق عن تقرير الطلبات: ${dl(dC)}.`:`عدد حالات الإلغاء في كل شهر يطابق تقرير الطلبات.`
+  ];
+  $('cxNotes').innerHTML=N.map(t=>`<li>${t}</li>`).join('');
+  actions(C,f);
+}
+cx();
+
+function ret(){
+  const f=x=>'⁦'+x.toFixed(1)+'%⁩';
+  const R1='رفض المريض استخدام المنتج',R2='مواصفات الكرسي غير مناسبة',R3='مواصفات السرير غير مناسبة',R4='وفاة المريض',R5='مشكلة مع المندوب',R6='عيب تصنيع';
+  const RT=[
+    [2,null,R1,''],[2,1748,R1,''],[3,1830,R1,''],[8,3083,R1,''],[8,3111,R1,''],[9,3287,R1,''],[10,3413,R1,''],[11,4060,R1,''],
+    [1,1374,R2,'يريد عجلات بدون هواء'],[1,1414,R2,'الوالد لا يقدر على استخدام الكرسي'],[3,2026,R2,'الكرسي غير مناسب للطريق الوعر للعميل'],[4,2188,R2,'الكرسي غير مناسب للشخص المستخدم'],[6,2494,R2,'الكرسي ضيق على العميل'],[6,2570,R2,'الجدة لا تقدر على استخدام الكرسي، ويريد جهاز تحكم عن بعد'],[8,2898,R2,'لديه إعاقة ولا يقدر على استخدام الكرسي'],
+    [3,1881,R3,'ارتفاع السرير عالٍ على الوالد ورفض'],[5,2386,R3,'ارتفاع السرير غير مناسب'],[6,2647,R3,'ارتفاع السرير غير مناسب'],[7,2698,R3,'الفراش صلب جدًا على الوالد'],
+    [2,1642,R4,''],[3,2010,R4,''],[4,2266,R4,''],[8,3075,R4,''],
+    [6,2505,R5,'مشكلة مع المندوب'],
+    [9,3336,R6,'وصل الكرسي وبه كسر في الدواسة']
+  ];
+  const RCOL={};RCOL[R1]=['#d0405f','#fff'];RCOL[R2]=['#2f6fb5','#fff'];RCOL[R3]=['#7cc3f0','#06303f'];RCOL[R4]=['#3d4658','#fff'];RCOL[R5]=['#f3bb4a','#3a2800'];RCOL[R6]=['#17857a','#fff'];
+  const total=RT.length;
+  const by={};RT.forEach(r=>{const o=(by[r[2]]=by[r[2]]||{r:r[2],t:0,m:{}});o.t++;o.m[r[0]]=(o.m[r[0]]||0)+1;});
+  const list=Object.values(by).sort((a,b)=>b.t-a.t||a.r.localeCompare(b.r,'ar'));
+  const mt={};MS.forEach(m=>mt[m]=RT.filter(x=>x[0]===m).length);
+  const mo=m=>M.find(x=>x.n===m);
+  const mrate=m=>mt[m]/mo(m).total*100;
+  const top=list[0],sec=list[1];
+  const maxN=Math.max(...MS.map(m=>mt[m]));
+  const peaks=MS.filter(m=>mt[m]===maxN).map(m=>MN[m]);
+
+  $('rtBig').textContent=total;
+  $('rtCap').textContent=`حالة استرجاع من ${T.total} طلبًا (${f(total/T.total*100)})`;
+  $('rtStats').innerHTML=
+    `<div class="stat"><b class="sm">${top.r}</b><span>أكثر الأسباب · ${top.t} حالات · ${f(top.t/total*100)}</span></div>`+
+    `<div class="stat"><b class="sm">${sec.r}</b><span>السبب الثاني · ${sec.t} حالات · ${f(sec.t/total*100)}</span></div>`+
+    `<div class="stat"><b class="sm">${peaks.join(' و')}</b><span>أعلى الأشهر · ${maxN} حالات لكل شهر</span></div>`;
+
+  $('rtAgg').innerHTML=`<div class="aggrow"><div class="al">حالات الاسترجاع<small>${total} حالة</small></div><div class="astack">${list.map(x=>{const pc=x.t/total*100;return `<span style="flex:${x.t} 1 0;background:${RCOL[x.r][0]};color:${RCOL[x.r][1]}" title="${x.r}: ${x.t} (${f(pc)})">${pc>=7?f(pc):''}</span>`}).join('')}</div></div>`;
+  $('rtLeg').innerHTML=`<tr><th>السبب</th><th>الحالات</th><th>النسبة</th></tr>`+
+    list.map(x=>`<tr><td><i class="dot" style="background:${RCOL[x.r][0]}"></i>${x.r}</td><td>${x.t}</td><td class="rt">${f(x.t/total*100)}</td></tr>`).join('')+
+    `<tr class="tot"><td>الإجمالي</td><td>${total}</td><td>100%</td></tr>`;
+
+  $('rtcSub').textContent=`${total} حالة استرجاع، مرتبة من الأكثر إلى الأقل. النسبة من إجمالي حالات الاسترجاع.`;
+  $('rtVBars').innerHTML=list.map(x=>`<div class="vb"><span class="pc">${f(x.t/total*100)}</span><div class="bar" style="height:${Math.max(10,Math.round(x.t/top.t*190))}px;background:${RCOL[x.r][0]}" title="${x.r}: ${x.t}"></div><span class="ct">${x.t} حالة</span><span class="nm">${x.r}</span></div>`).join('');
+
+  $('rtMon').innerHTML=`<tr><th>الشهر</th><th>إجمالي الطلبات</th><th>حالات الاسترجاع</th><th>نسبة الاسترجاع</th></tr>`+
+    MS.map(m=>`<tr><td>${MN[m]}${m===11?' (1–28)':''}</td><td>${mo(m).total}</td><td><b>${mt[m]}</b></td><td class="rt">${f(mrate(m))}</td></tr>`).join('')+
+    `<tr class="tot"><td>الإجمالي</td><td>${T.total}</td><td>${total}</td><td class="rt">${f(total/T.total*100)}</td></tr>`;
+
+  $('rtMat').innerHTML=`<tr><th>السبب</th>${MS.map(m=>`<th>${MN[m]}${m===11?' (جزئي)':''}<small>${mt[m]} حالة</small></th>`).join('')}<th>الإجمالي</th><th>النسبة</th></tr>`+
+    list.map(x=>`<tr><td>${x.r}</td>${MS.map(m=>{const n=x.m[m]||0,sh=mt[m]?n/mt[m]:0;return n?`<td style="background:rgba(243,187,74,${(0.12+sh*0.5).toFixed(2)})">${n}<small>${f(sh*100)}</small></td>`:'<td class="z">–</td>'}).join('')}<td><b>${x.t}</b></td><td class="rt">${f(x.t/total*100)}</td></tr>`).join('')+
+    `<tr class="tot"><td>الإجمالي</td>${MS.map(m=>`<td>${mt[m]||'–'}</td>`).join('')}<td>${total}</td><td>100%</td></tr>`;
+
+  const g=k=>by[k]||{t:0,m:{}};
+  const spec=g(R2).t+g(R3).t, ref=g(R1), death=g(R4), q=g(R5).t+g(R6).t;
+  const pc=x=>f(x/total*100);
+  const A=[
+    {hi:1,pr:'عالية',t:'تأكيد المواصفات قبل التوصيل',
+     why:`${spec} حالة (${pc(spec)}) بسبب عدم مناسبة مواصفات الكرسي أو السرير.`,
+     s:['نموذج قياسات إلزامي قبل تأكيد الطلب: وزن المريض وطوله وعرض الجلوس وارتفاع السرير الحالي وطبيعة الطريق والمنزل.','تأكيد المواصفات مع العميل كتابةً قبل تأكيد الطلب.'],
+     g:'خفض حالات عدم المناسبة إلى النصف.'},
+    {hi:1,pr:'عالية',t:'ضمان قبول المريض للمنتج',
+     why:`${ref.t} حالات (${pc(ref.t)}) رفض فيها المريض استخدام المنتج.`,
+     s:['أخذ موافقة المريض نفسه، وليس المشتري فقط.','شرح الاستخدام وتجربته عند التسليم.'],
+     g:'خفض حالات الرفض بمقدار الثلث.'}
+  ];
+  $('rtBadge').textContent=A.length+' مقترحات';
+  $('rtActs').innerHTML=A.map((a,i)=>`<article class="ac${a.hi?' hi':''}"><div class="ac-top"><span class="ac-n">${i+1}</span><span class="ac-t">${a.t}</span><span class="ac-pr">أولوية ${a.pr}</span></div><p class="ac-why">${a.why}</p><ol>${a.s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ac-goal">الهدف المقترح: <span>${a.g}</span></div></article>`).join('');
+  $('rtFoot').innerHTML=`<b>المتابعة:</b> تُقاس النتائج شهريًا بنسبة الاسترجاع من إجمالي الطلبات في هذا التقرير.`;
+
+  $('rMonth').innerHTML='<option value="all">كل الأشهر</option>'+MS.map(m=>`<option value="${m}">${MN[m]}</option>`).join('');
+  $('rReason').innerHTML='<option value="all">كل الأسباب</option>'+list.map(x=>`<option>${x.r}</option>`).join('');
+  const rows=()=>{
+    const m=$('rMonth').value,r=$('rReason').value;
+    const a=RT.filter(x=>(m==='all'||String(x[0])===m)&&(r==='all'||x[2]===r)).sort((x,y)=>x[0]-y[0]||(x[1]||9999)-(y[1]||9999));
+    $('rCount').textContent=`${a.length} حالة`;
+    $('rtRows').innerHTML='<tr><th>رقم الطلب</th><th>الشهر</th><th>السبب</th><th>التفاصيل</th></tr>'+
+      a.map(x=>`<tr><td>${x[1]||'غير واضح'}</td><td>${MN[x[0]]}</td><td style="text-align:start">${x[2]}</td><td style="text-align:start;white-space:normal">${x[3]||'–'}</td></tr>`).join('');
+  };
+  ['rMonth','rReason'].forEach(id=>$(id).addEventListener('change',rows));
+  rows();
+
+  const done=MS.filter(m=>m<11);
+  const hiM=done.reduce((a,m)=>mrate(m)>mrate(a)?m:a,done[0]);
+  const loM=done.reduce((a,m)=>mrate(m)<mrate(a)?m:a,done[0]);
+  const F=[
+    `«${top.r}» أكثر الأسباب: ${top.t} حالات من ${total} (${pc(top.t)})، يليه «${sec.r}» بـ ${sec.t} حالات (${pc(sec.t)}).`,
+    `مواصفات الكرسي والسرير غير المناسبة معًا ${spec} حالة (${pc(spec)})، أي أن أكثر من ثلث الاسترجاع سببه عدم تطابق المنتج مع حالة المستخدم.`,
+    `وفاة المريض ${death.t} حالات (${pc(death.t)}) وهي حالات خارج سيطرة الفريق.`,
+    `نسبة الاسترجاع العامة ${f(total/T.total*100)} من إجمالي الطلبات. أعلى نسبة بين الأشهر المكتملة في ${MN[hiM]} (${f(mrate(hiM))}) وأدناها في ${MN[loM]} (${f(mrate(loM))}).`,
+    `أعلى الأشهر عددًا: ${peaks.join(' و')} بـ ${maxN} حالات لكل شهر.`,
+    `عيب التصنيع والمشكلة مع المندوب حالة واحدة لكل منهما.`
+  ];
+  $('rtFind').innerHTML=F.map(t=>`<li>${t}</li>`).join('');
+  const bad=MS.filter(m=>mt[m]!==mo(m).ret);
+  const N=[
+    `النسب محسوبة من إجمالي حالات الاسترجاع (${total}) من يناير حتى 28 نوفمبر، والأسباب والتفاصيل منقولة من الورقة المكتوبة بخط اليد.`,
+    bad.length?`فروق عن تقرير الطلبات في: ${bad.map(m=>`${MN[m]} (${mt[m]} بدل ${mo(m).ret})`).join('، ')}.`:`الشهر لكل حالة مأخوذ من رقم الطلب، وأعداد الشهور تطابق أعداد المسترجع في تقرير الطلبات في كل الأشهر.`,
+    `حالة واحدة رقم طلبها غير واضح في الورقة، وحُسبت في فبراير بالمطابقة مع أعداد تقرير الطلبات.`,
+    `نوفمبر جزئي (1–28).`
+  ];
+  $('rtNotes').innerHTML=N.map(t=>`<li>${t}</li>`).join('');
+}
+ret();
+
+function mnt(){
+  const f=x=>'⁦'+x.toFixed(1)+'%⁩';
+  const D=[[1,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-01-04",0],[1,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-01-05",0],[1,"كرسي","طلب استبدال النوع","مغلقة","2026-01-07",0],[1,"كرسي","عجلات الكرسي","مغلقة","2026-01-08",0],[1,"كرسي","عجلات الكرسي","مغلقة","2026-01-09",0],[1,"سرير","كنترول الأسرة","مغلقة","2026-01-09",0],[1,"كرسي","طلب استبدال النوع","مغلقة","2026-01-10",0],[1,"سرير","خدوش أو عيب تصنيع","مغلقة","2026-01-10",0],[1,"سرير","حواجز الأسرة","مغلقة","2026-01-14",0],[1,"كرسي","بطارية الكرسي","مغلقة","2026-01-18",0],[1,"كرسي","شاحن الكرسي","مغلقة","2026-01-18",0],[1,"كرسي","مسند الظهر للكرسي","مغلقة","2026-01-18",0],[1,"كرسي","خدوش أو عيب تصنيع","مغلقة","2026-01-20",0],[1,"كرسي","بطارية الكرسي","مغلقة","2026-01-22",0],[1,"كرسي","مسند الظهر للكرسي","مغلقة","2026-01-29",0],[2,"سرير","حواجز الأسرة","مغلقة","2026-02-03",0],[2,"كرسي","عدم توفر الشاحن","مغلقة","2026-02-11",0],[2,"كرسي","طلب استبدال النوع","مغلقة","2026-02-23",1],[2,"سرير","حواجز الأسرة","مغلقة","2026-02-23",1],[2,"سرير","خدوش أو عيب تصنيع","مغلقة","2026-02-25",0],[2,"كرسي","مسند الظهر للكرسي","مغلقة","2026-02-26",0],[2,"كرسي","شاحن الكرسي","مغلقة","2026-02-26",0],[3,"كرسي","عجلات الكرسي","مغلقة","2026-03-01",0],[3,"سرير","صوت في الأسرة","مغلقة","2026-03-08",0],[3,"سرير","المنتج غير مناسب للعميل","مغلقة","2026-03-08",0],[3,"كرسي","كهرباء الكرسي","مغلقة","2026-03-09",0],[3,"سرير","كنترول الأسرة","مغلقة","2026-03-12",0],[3,"مرتبة","مشكلة في انتفاخ المرتبة الهوائية","مغلقة","2026-03-14",1],[3,"كرسي","بطارية الكرسي","مغلقة","2026-03-15",0],[3,"سرير","المنتج غير مناسب للعميل","مغلقة","2026-03-16",0],[3,"سرير","حواجز الأسرة","مغلقة","2026-03-16",0],[3,"سرير","كنترول الأسرة","مغلقة","2026-03-17",0],[3,"كرسي","صوت في الكرسي","مغلقة","2026-03-18",0],[3,"كرسي","شاحن الكرسي","مغلقة","2026-03-21",0],[3,"كرسي","شاحن الكرسي","مغلقة","2026-03-26",0],[4,"كرسي","الفرامل","مغلقة","2026-04-01",0],[4,"كرسي","عجلات الكرسي","مغلقة","2026-04-12",0],[5,"كرسي","صوت في الكرسي","مغلقة","2026-05-08",0],[5,"مرتبة","مشكلة في انتفاخ المرتبة الهوائية","مغلقة","2026-05-08",0],[5,"سرير","كنترول الأسرة","مغلقة","2026-05-08",0],[5,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-05-09",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-10",0],[5,"كرسي","بطارية الكرسي","مغلقة","2026-05-14",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-15",0],[5,"سرير","حواجز الأسرة","مغلقة","2026-05-15",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-16",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-16",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-19",0],[5,"سرير","حواجز الأسرة","مغلقة","2026-05-20",0],[5,"سرير","حواجز الأسرة","مغلقة","2026-05-21",0],[5,"كرسي","عجلات الكرسي","مغلقة","2026-05-23",0],[5,"كرسي","عدم توفر الشاحن","مغلقة","2026-05-24",0],[6,"كرسي","كنترول الكرسي","مغلقة","2026-06-01",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-02",0],[6,"كرسي","كنترول الكرسي","مغلقة","2026-06-04",0],[6,"كرسي","عجلات الكرسي","مغلقة","2026-06-05",0],[6,"كرسي","عجلات الكرسي","مغلقة","2026-06-07",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-09",0],[6,"كرسي","عجلات الكرسي","مغلقة","2026-06-15",0],[6,"كرسي","طلب استبدال النوع","مغلقة","2026-06-18",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-19",1],[6,"كرسي","كنترول الكرسي","مغلقة","2026-06-19",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-21",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-22",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-23",1],[6,"كرسي","عجلات الكرسي","مغلقة","2026-06-24",0],[6,"كرسي","بطارية الكرسي","مغلقة","2026-06-24",0],[6,"سرير","حواجز الأسرة","مغلقة","2026-06-24",0],[6,"كرسي","بطارية الكرسي","مغلقة","2026-06-25",0],[6,"كرسي","الفرامل","مغلقة","2026-06-27",0],[6,"مرتبة","مشكلة في انتفاخ المرتبة الهوائية","مغلقة","2026-06-29",0],[7,"كرسي","بطارية الكرسي","مغلقة","2026-07-01",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-07",0],[7,"كرسي","عجلات الكرسي","مغلقة","2026-07-10",0],[7,"كرسي","الفرامل","مغلقة","2026-07-13",0],[7,"كرسي","كنترول الكرسي","مغلقة","2026-07-15",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-16",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-17",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-17",0],[7,"سرير","استبدال المرتبة","مغلقة","2026-07-19",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-23",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-24",0],[7,"سرير","حواجز الأسرة","جاري المعالجة","2026-07-25",0],[7,"كرسي","بطارية الكرسي","مغلقة","2026-07-29",0],[7,"كرسي","عجلات الكرسي","مغلقة","2026-07-30",0],[8,"كرسي","شاحن الكرسي","مغلقة","2026-08-04",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-04",0],[8,"كرسي","بطارية الكرسي","مغلقة","2026-08-06",0],[8,"كرسي","بطارية الكرسي","مغلقة","2026-08-08",0],[8,"سرير","حواجز الأسرة","جاري المعالجة","2026-08-08",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-10",0],[8,"كرسي","بطارية الكرسي","مغلقة","2026-08-13",0],[8,"كرسي","بطارية الكرسي","مغلقة","2026-08-16",0],[8,"سرير","حواجز الأسرة","جاري المعالجة","2026-08-18",0],[8,"كرسي","مسند الظهر للكرسي","مغلقة","2026-08-19",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-20",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-21",0],[8,"سرير","حواجز الأسرة","جاري المعالجة","2026-08-22",0],[8,"كرسي","كهرباء الكرسي","مغلقة","2026-08-24",0],[8,"كرسي","مسند الظهر للكرسي","مغلقة","2026-08-25",0],[8,"كرسي","بطارية الكرسي","مغلقة","2026-08-29",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-30",0],[8,"سرير","حواجز الأسرة","مغلقة","2026-08-31",0],[8,"كرسي","عجلات الكرسي","مغلقة","2026-08-31",0],[9,"كرسي","كهرباء الكرسي","مغلقة","2026-09-03",0],[9,"كرسي","عجلات الكرسي","مغلقة","2026-09-07",0],[9,"كرسي","بطارية الكرسي","مغلقة","2026-09-08",0],[9,"سرير","حواجز الأسرة","جاري المعالجة","2026-09-09",0],[9,"سرير","خدوش أو عيب تصنيع","مغلقة","2026-09-10",0],[9,"كرسي","بطارية الكرسي","مغلقة","2026-09-13",0],[9,"كرسي","عجلات الكرسي","مغلقة","2026-09-15",0],[9,"كرسي","الفرامل","مغلقة","2026-09-15",0],[9,"سرير","خدوش أو عيب تصنيع","مغلقة","2026-09-16",0],[9,"كرسي","خدوش أو عيب تصنيع","مغلقة","2026-09-16",0],[9,"سرير","حواجز الأسرة","جاري المعالجة","2026-09-17",0],[9,"كرسي","مسند الظهر للكرسي","مغلقة","2026-09-17",0],[9,"سرير","استبدال المرتبة","مغلقة","2026-09-20",0],[9,"كرسي","عجلات الكرسي","مغلقة","2026-09-22",0],[9,"سرير","حواجز الأسرة","جاري المعالجة","2026-09-22",0],[9,"كرسي","عجلات الكرسي","مغلقة","2026-09-23",0],[9,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-09-23",0],[9,"سرير","المنتج غير مناسب للعميل","مغلقة","2026-09-23",0],[9,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-09-28",0],[9,"كرسي","شاحن الكرسي","مغلقة","2026-09-29",1],[9,"سرير","حواجز الأسرة","مغلقة","2026-09-29",0],[10,"كرسي","شاحن الكرسي","مغلقة","2026-10-01",0],[10,"كرسي","كنترول الكرسي","مغلقة","2026-10-01",0],[10,"سرير","مشكلة في الكرنك","مغلقة","2026-10-02",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-04",0],[10,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-10-08",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-10",0],[10,"سرير","نقص حامل المحاليل","مغلقة","2026-10-11",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-13",0],[10,"كرسي","بطارية الكرسي","مغلقة","2026-10-15",0],[10,"كرسي","بطارية الكرسي","مغلقة","2026-10-15",0],[10,"كرسي","كهرباء الكرسي","مغلقة","2026-10-16",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-17",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-19",0],[10,"سرير","حواجز الأسرة","جاري المعالجة","2026-10-21",0],[10,"كرسي","خدوش أو عيب تصنيع","مغلقة","2026-10-24",0],[10,"كرسي","المنتج غير مناسب للعميل","مغلقة","2026-10-24",0],[10,"سرير","حواجز الأسرة","مغلقة","2026-10-27",0],[11,"سرير","المنتج غير مناسب للعميل","مغلقة","2026-11-02",0],[11,"كرسي","شاحن الكرسي","مغلقة","2026-11-03",0],[11,"كرسي","عدم توفر الشاحن","جاري المعالجة","2026-11-03",0],[11,"كرسي","بطارية الكرسي","مغلقة","2026-11-04",0],[11,"سرير","كنترول الأسرة","مغلقة","2026-11-07",0],[11,"كرسي","عجلات الكرسي","مغلقة","2026-11-12",1],[11,"كرسي","عجلات الكرسي","جاري المعالجة","2026-11-16",0],[11,"كرسي","مسند الظهر للكرسي","مغلقة","2026-11-17",0],[11,"سرير","كنترول الأسرة","مغلقة","2026-11-20",0],[11,"كرسي","كنترول الكرسي","جاري المعالجة","2026-11-22",0],[11,"كرسي","بطارية الكرسي","مغلقة","2026-11-22",0],[11,"كرسي","عجلات الكرسي","جاري المعالجة","2026-11-23",0],[11,"مرتبة","مشكلة في سلك المرتبة","شكوى جديدة","2026-11-27",0]];
+  const PR={'كرسي':['الكراسي المتحركة','#2f6fb5','#fff'],'سرير':['الأسرة الطبية','#7a52c7','#fff'],'مرتبة':['المراتب الهوائية','#f08a4b','#3a1a05']};
+  const PK=['كرسي','سرير','مرتبة'];
+  const SC={'مغلقة':['#17857a','#fff'],'جاري المعالجة':['#f3bb4a','#3a2800'],'شكوى جديدة':['#2f6fb5','#fff'],'لم يستجيب':['#d8506b','#fff']};
+  const SK=Object.keys(SC);
+  const total=D.length, pc=x=>f(x/total*100);
+  const cnt=(a,fn)=>a.filter(fn).length;
+  const closed=cnt(D,r=>r[3]==='مغلقة'), open=total-closed;
+  const issueBy={};D.forEach(r=>{const k=r[2];const o=(issueBy[k]=issueBy[k]||{k,t:0,o:0,p:{}});o.t++;if(r[3]!=='مغلقة')o.o++;o.p[r[1]]=(o.p[r[1]]||0)+1;});
+  const issues=Object.values(issueBy).sort((a,b)=>b.t-a.t);
+  const top=issues[0];
+  const mt={};MS.forEach(m=>mt[m]=cnt(D,r=>r[0]===m));
+  const first=D.reduce((a,r)=>r[4]<a?r[4]:a,'9999'),last=D.reduce((a,r)=>r[4]>a?r[4]:a,'0000');
+  const ref=new Date('2026-11-28');
+  const days=d=>Math.round((ref-new Date(d))/864e5);
+
+  $('mnBig').textContent=total;
+  $('mnCap').textContent='شكوى وطلب صيانة من يناير حتى 27 نوفمبر';
+  $('mnStats').innerHTML=
+    `<div class="stat"><b>${f(closed/total*100)}</b><span>نسبة الإغلاق · ${closed} من ${total}</span></div>`+
+    `<div class="stat"><b>${open}</b><span>لم تُغلق بعد</span></div>`+
+    `<div class="stat"><b class="sm">${top.k}</b><span>أكثر الأعطال · ${top.t} حالة · ${pc(top.t)}</span></div>`;
+
+  const SS=SK.map(k=>[k,cnt(D,r=>r[3]===k)]).filter(x=>x[1]>0);
+  $('mnsSub').textContent=`${total} شكوى موزعة على الحالات.`;
+  $('mnTbar').innerHTML=SS.map(([k,n])=>{const p=n/total*100;return `<span class="seg" style="flex:${n} 1 0;background:${SC[k][0]};color:${SC[k][1]}" title="${k}: ${n} (${f(p)})">${p>=4?n:''}</span>`}).join('');
+  $('mnTleg').innerHTML=SS.map(([k,n])=>`<li><i style="background:${SC[k][0]}"></i><span class="tn">${k}</span><span class="tv">${n}<small>${f(n/total*100)}</small></span></li>`).join('');
+
+  const P=PK.map(k=>({k,n:cnt(D,r=>r[1]===k),c:cnt(D,r=>r[1]===k&&r[3]==='مغلقة')})).sort((a,b)=>b.n-a.n);
+  $('mnProdBar').innerHTML=`<div class="aggrow"><div class="al">الشكاوى حسب المنتج<small>${total} شكوى</small></div><div class="astack">${P.map(x=>{const p=x.n/total*100;return `<span style="flex:${x.n} 1 0;background:${PR[x.k][1]};color:${PR[x.k][2]}" title="${PR[x.k][0]}: ${x.n} (${f(p)})">${p>=7?f(p):''}</span>`}).join('')}</div></div>`;
+  $('mnProd').innerHTML=`<tr><th>المنتج</th><th>الشكاوى</th><th>النسبة</th><th>مغلقة</th><th>مفتوحة</th></tr>`+
+    P.map(x=>`<tr><td><i class="dot" style="background:${PR[x.k][1]}"></i>${PR[x.k][0]}</td><td>${x.n}</td><td class="rt">${pc(x.n)}</td><td>${x.c}</td><td>${x.n-x.c||'–'}</td></tr>`).join('')+
+    `<tr class="tot"><td>الإجمالي</td><td>${total}</td><td>100%</td><td>${closed}</td><td>${open}</td></tr>`;
+
+  $('mnRank').innerHTML=P.map(x=>{
+    const L=issues.map(i=>({k:i.k,n:i.p[x.k]||0,o:D.filter(r=>r[1]===x.k&&r[2]===i.k&&r[3]!=='مغلقة').length})).filter(i=>i.n>0).sort((a,b)=>b.n-a.n);
+    const mx=L[0].n;
+    return `<h3 class="rkt"><i class="dot" style="background:${PR[x.k][1]};margin:0"></i>${PR[x.k][0]} · ${x.n} شكوى</h3><div class="rkbox" style="--bar:${PR[x.k][1]};margin-bottom:6px">`+
+      L.map(i=>`<div class="rk"><div class="rn">${i.k}${i.o?`<small>منها ${i.o} مفتوحة</small>`:''}</div><div class="rb"><i style="width:${(i.n/mx*100).toFixed(1)}%"></i></div><div class="rv">${i.n}<small>${f(i.n/x.n*100)}</small></div></div>`).join('')+`</div>`;
+  }).join('');
+
+  $('mnLegend').innerHTML=PK.map(k=>`<li><i style="background:${PR[k][1]}"></i>${PR[k][0]}</li>`).join('');
+  const mxm=Math.max(...MS.map(m=>mt[m]));
+  $('mnChart').innerHTML=MS.map(m=>{
+    const h=Math.round(mt[m]/mxm*170);
+    const segs=PK.map(k=>{const n=cnt(D,r=>r[0]===m&&r[1]===k);return n?`<div style="height:${(n/mt[m]*100).toFixed(1)}%;background:${PR[k][1]}"></div>`:''}).join('');
+    return `<div class="sb"><span class="sv">${mt[m]}</span><div class="mnstack" style="height:${h}px">${segs}</div><span class="sm">${MN[m]}${m===11?'<small>(1–27)</small>':''}</span></div>`;
+  }).join('');
+  $('mnMon').innerHTML=`<tr><th>الشهر</th><th>إجمالي الشكاوى</th>${PK.map(k=>`<th>${PR[k][0]}</th>`).join('')}<th>مغلقة</th><th>مفتوحة</th></tr>`+
+    MS.map(m=>{const c=cnt(D,r=>r[0]===m&&r[3]==='مغلقة');return `<tr><td>${MN[m]}${m===11?' (1–27)':''}</td><td><b>${mt[m]}</b></td>${PK.map(k=>`<td>${cnt(D,r=>r[0]===m&&r[1]===k)||'–'}</td>`).join('')}<td>${c}</td><td>${mt[m]-c||'–'}</td></tr>`}).join('')+
+    `<tr class="tot"><td>الإجمالي</td><td>${total}</td>${PK.map(k=>`<td>${cnt(D,r=>r[1]===k)}</td>`).join('')}<td>${closed}</td><td>${open}</td></tr>`;
+
+  const OP=D.filter(r=>r[3]!=='مغلقة').sort((a,b)=>a[4]<b[4]?-1:1);
+  const oldest=days(OP[0][4]);
+  const avgAge=Math.round(OP.reduce((a,r)=>a+days(r[4]),0)/OP.length);
+  $('mnoSub').textContent=`${open} حالة لم تُغلق، مرتبة من الأقدم إلى الأحدث. أقدمها مضى عليها ${oldest} يومًا ومتوسط الانتظار ${avgAge} يومًا حتى 28 نوفمبر.`;
+  $('mnOpen').innerHTML='<tr><th>التاريخ</th><th>المنتج</th><th>العطل</th><th>الحالة</th><th>مضى (يوم)</th></tr>'+
+    OP.map(r=>`<tr><td><span dir="ltr">${r[4]}</span></td><td style="text-align:start">${PR[r[1]][0]}</td><td style="text-align:start">${r[2]}</td><td><span class="chip" style="background:${SC[r[3]][0]};color:${SC[r[3]][1]}">${r[3]}</span></td><td><b>${days(r[4])}</b></td></tr>`).join('');
+
+  const g=k=>issueBy[k]||{t:0,o:0,p:{}};
+  const rails=g('حواجز الأسرة'),wheels=g('عجلات الكرسي'),batt=g('بطارية الكرسي'),chg=g('شاحن الكرسي');
+  const chairN=cnt(D,r=>r[1]==='كرسي');
+  const top3=wheels.t+batt.t+chg.t;
+  const A=[
+    {hi:1,pr:'عالية',t:'حل جذري لمشكلة حواجز الأسرة',
+     why:`${rails.t} حالة (${pc(rails.t)}) وهي أكثر الأعطال، ومنها ${rails.o} حالة لم تُغلق بعد.`,
+     s:['فحص الحاجز مع المورد وتحديد سبب العطل المتكرر وتصحيحه في التصنيع أو التركيب.','توفير حواجز بديلة في المخزن لاستبدال المكسور فورًا.'],
+     g:'إغلاق كل حالات الحواجز المفتوحة خلال أسبوعين.'},
+    {hi:1,pr:'عالية',t:'قطع الغيار الأكثر طلبًا للكراسي',
+     why:`العجلات (${wheels.t}) والبطاريات (${batt.t}) والشواحن (${chg.t}) تمثل ${top3} من ${chairN} شكوى للكراسي (${f(top3/chairN*100)}).`,
+     s:['محاولة تصنيع عجلات مصمتة غير هوائية.','مخزون ثابت من العجلات والبطاريات والشواحن لا يقل عن استهلاك شهر.','فحص العجلات والبطارية قبل تسليم أي كرسي.'],
+     g:'خفض شكاوى العجلات والبطاريات إلى النصف.'}
+  ];
+  $('mnBadge').textContent=A.length+' مقترحات';
+  $('mnActs').innerHTML=A.map((a,i)=>`<article class="ac${a.hi?' hi':''}"><div class="ac-top"><span class="ac-n">${i+1}</span><span class="ac-t">${a.t}</span><span class="ac-pr">أولوية ${a.pr}</span></div><p class="ac-why">${a.why}</p><ol>${a.s.map(x=>`<li>${x}</li>`).join('')}</ol><div class="ac-goal">الهدف المقترح: <span>${a.g}</span></div></article>`).join('');
+  $('mnFoot').innerHTML=`<b>المتابعة:</b> تُقاس النتائج شهريًا بعدد الشكاوى الجديدة وعدد الحالات المفتوحة في هذا التقرير.`;
+
+  $('mMonth').innerHTML='<option value="all">كل الأشهر</option>'+MS.map(m=>`<option value="${m}">${MN[m]}</option>`).join('');
+  $('mProd').innerHTML='<option value="all">كل المنتجات</option>'+PK.map(k=>`<option value="${k}">${PR[k][0]}</option>`).join('');
+  $('mStatus').innerHTML='<option value="all">كل الحالات</option>'+SS.map(([k])=>`<option>${k}</option>`).join('');
+  const rows=()=>{
+    const m=$('mMonth').value,p=$('mProd').value,st=$('mStatus').value;
+    const a=D.filter(r=>(m==='all'||String(r[0])===m)&&(p==='all'||r[1]===p)&&(st==='all'||r[3]===st));
+    $('mCount').textContent=`${a.length} حالة`;
+    $('mnRows').innerHTML='<tr><th>التاريخ</th><th>المنتج</th><th>العطل</th><th>الحالة</th></tr>'+
+      a.map(r=>`<tr><td><span dir="ltr">${r[4]}</span></td><td style="text-align:start">${PR[r[1]][0]}${r[5]?' (مستعمل)':''}</td><td style="text-align:start">${r[2]}</td><td><span class="chip" style="background:${SC[r[3]][0]};color:${SC[r[3]][1]}">${r[3]}</span></td></tr>`).join('');
+  };
+  ['mMonth','mProd','mStatus'].forEach(id=>$(id).addEventListener('change',rows));
+  rows();
+
+  const proc=cnt(D,r=>r[3]==='جاري المعالجة'), procRails=cnt(D,r=>r[3]==='جاري المعالجة'&&r[2]==='حواجز الأسرة');
+  const pk=m=>mt[m];
+  const hiM=MS.filter(m=>mt[m]===mxm).map(m=>MN[m]);
+  const mnv=Math.min(...MS.map(m=>mt[m])), loM=MS.filter(m=>mt[m]===mnv).map(m=>MN[m]);
+  const bedN=cnt(D,r=>r[1]==='سرير');
+  const F=[
+    `إجمالي ${total} شكوى: ${P.map(x=>`${PR[x.k][0]} ${x.n} (${pc(x.n)})`).join('، ')}.`,
+    `«${top.k}» أكثر الأعطال بـ ${top.t} حالة (${pc(top.t)})${top.t===rails.p['سرير']?'، وكلها في الأسرة':`، منها ${rails.p['سرير']} في الأسرة`} وتمثل ${f(rails.p['سرير']/bedN*100)} من شكاوى الأسرة.`,
+    `في الكراسي: «عجلات الكرسي» ${wheels.t} حالة، ثم «بطارية الكرسي» ${batt.t} حالة، ثم «شاحن الكرسي» ${chg.t} حالات.`,
+    `نسبة الإغلاق ${f(closed/total*100)} (${closed} حالة). المفتوحة ${open} حالة، منها ${proc} قيد المعالجة، و${procRails} من هذه الحالات حواجز أسرة.`,
+    `أقدم حالة مفتوحة مضى عليها ${oldest} يومًا، ومتوسط انتظار الحالات المفتوحة ${avgAge} يومًا.`,
+    `أعلى الأشهر شكاوى: ${hiM.join(' و')} بـ ${mxm} حالة، وأقلها ${loM.join(' و')} بـ ${mnv} حالتين.`
+  ];
+  $('mnFind').innerHTML=F.map(t=>`<li>${t}</li>`).join('');
+}
+mnt();
+
+const VIEWS={
+  orders:['تقرير توصيل الطلبات','من يناير حتى 28 نوفمبر 2026'],
+  cx:['تقرير الإلغاء','من يناير حتى 28 نوفمبر 2026'],
+  ret:['تقرير الاسترجاع','من يناير حتى 28 نوفمبر 2026'],
+  mnt:['تقرير الشكاوى والصيانة','من يناير حتى 27 نوفمبر 2026'],
+  shn:['تقرير توصيل مخزن شناص','من 30 أغسطس حتى 28 نوفمبر 2026']
+};
+const fromHash=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'orders'};
+let cur=fromHash();
+function route(){
+  const v=cur;
+  Object.keys(VIEWS).forEach(k=>{$('view-'+k).hidden=k!==v});
+  document.querySelectorAll('.tabs [data-v]').forEach(a=>a.setAttribute('aria-current',a.dataset.v===v?'page':'false'));
+  $('ttl').textContent=VIEWS[v][0];
+  $('per').textContent=VIEWS[v][1];
+  if(v==='orders') trend();
+}
+window.addEventListener('hashchange',()=>{cur=fromHash();route();});
+document.querySelectorAll('.tabs [data-v]').forEach(b=>b.addEventListener('click',()=>{
+  cur=b.dataset.v;route();window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+cur)}catch(e){}
+}));
+route();
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(trend,120)});
+</script>
+</body>
+</html>
